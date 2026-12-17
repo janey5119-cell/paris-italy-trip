@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>选酒店 · 巴黎意大利 9 晚</title>
 <meta name="description" content="A hotel picker for a nine-night trip through Milan, Venice, Florence, Rome and Paris. Each city shows six free-cancellation hotels with a photo, guest rating, nightly price and location; tap one per city and a bar at the bottom adds up the total and the share per person. Works like a shortlist or comparison board for booking.">
-<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="vendor/leaflet.css?v=3">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1b2a);--ink:light-dark(#14213d,#e9eef5);--mut:light-dark(#5b6678,#9fb0c4);--line:light-dark(#e3e8ef,#22364d);--card:light-dark(#ffffff,#132539);--deep:#12355b;--acc:#ff6b4a;--accSoft:light-dark(#fff0ec,#3a2420);--ok:light-dark(#0f7a55,#5fd3a5)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -71,6 +71,9 @@ button:focus-visible,a:focus-visible,.c:focus-visible{outline:3px solid var(--ac
 .c.on .no{background:var(--acc)}
 .mbtn{min-height:40px;padding:0 14px;border:0;border-radius:10px;background:#12355b;color:#fff;font:700 14px/1 "Noto Sans SC","PingFang SC",sans-serif;cursor:pointer;box-shadow:0 1px 5px rgba(0,0,0,.3)}
 .addr{font-size:13px;color:var(--mut)}
+.map{background:#eef2f6}
+.map.nobase::after{content:'底图没加载出来（网络问题），酒店和车站的位置标记仍然准确；可以点卡片下方的“在高德地图打开”看街道';position:absolute;left:12px;right:12px;bottom:10px;z-index:900;background:#fff;border-radius:8px;padding:6px 10px;font-size:12px;color:#555;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.maplinks{font-size:13px;margin-top:4px}.maplinks a{color:#1d4e89;margin-right:12px}
 footer{padding:28px 0 10px;color:var(--mut);font-size:13px}
 @media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.bar button{margin-left:0}}
 @media(prefers-reduced-motion:reduce){.c{transition:none}.c:hover{transform:none}}
@@ -109,7 +112,7 @@ footer{padding:28px 0 10px;color:var(--mut);font-size:13px}
   </div>
 </div>
 
-<script src="vendor/leaflet.js"></script>
+<script src="vendor/leaflet.js?v=3"></script>
 <script>
 {
 const CITIES=[
@@ -177,7 +180,7 @@ function render(){
     hs.map(h=>`<article class="c${pick[c.k]===h.id?' on':''}" data-id="${h.id}" tabindex="0" aria-pressed="${pick[c.k]===h.id}">
       <div class="ph"><img src="${IMG[h.id]}" referrerpolicy="no-referrer" alt="${esc(h.n)}" loading="lazy"><span class="sc">${h.s.toFixed(1)}</span>${h.rec?'<span class="rec">我的推荐</span>':''}</div>
       <div class="bd"><div class="nm"><span class="no">${h.no}</span>${esc(h.n)}</div>${h.en?`<div class="en">${esc(h.en)}</div>`:''}
-      <div class="meta">${h.r.toLocaleString('en-US')} 条点评 · ${(()=>{const s=POI[h.k].find(p=>p[3]);return '离'+s[0].replace(/（.*）/,'')+'直线 '+walk(dist(h.lat,h.lng,s[1],s[2]))})()}</div><div class="addr">${esc(h.addr)}</div>
+      <div class="meta">${h.r.toLocaleString('en-US')} 条点评 · ${(()=>{const s=POI[h.k].find(p=>p[3]);return '离'+s[0].replace(/（.*）/,'')+'直线 '+walk(dist(h.lat,h.lng,s[1],s[2]))})()}</div><div class="addr">${esc(h.addr)}</div><div class="maplinks"><a href="https://uri.amap.com/marker?position=${h.lng},${h.lat}&name=${encodeURIComponent(h.en||h.n)}&coordinate=wgs84" target="_blank" rel="noopener">在高德地图打开</a><a href="https://maps.apple.com/?ll=${h.lat},${h.lng}&q=${encodeURIComponent(h.en||h.n)}" target="_blank" rel="noopener">苹果地图</a><a href="https://www.google.com/maps/search/?api=1&query=${h.lat},${h.lng}" target="_blank" rel="noopener">谷歌地图</a></div>
       <div class="tags"><i class="g">免费取消</i>${h.nopre?'<i class="g">无需预付</i>':''}<i>${esc(h.bed)}</i></div>
       <div class="pr"><span><b>${fmt(h.p)}</b> <small>/晚</small></span><small>${c.nights>1?c.nights+' 晚 '+fmt(h.p*c.nights):''}</small></div>
       <div class="act"><button type="button" data-sel="${h.id}">${pick[c.k]===h.id?'✓ 已选':'选这家'}</button><a href="${esc(link(h))}" target="_blank" rel="noopener">Booking ↗</a></div></div></article>`).join('')+`</div></section>`;
@@ -203,8 +206,12 @@ function initMaps(){
     const m=L.map(el,{scrollWheelZoom:false,zoomControl:true});
     const esri=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles © Esri'});
     const osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'});
-    let fails=0;esri.on('tileerror',()=>{if(++fails===4&&!m.hasLayer(osm)){m.removeLayer(esri);osm.addTo(m)}});
-    esri.addTo(m);
+    const esri2=L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles © Esri'});
+    const chain=[esri,osm,esri2];let cur=0,ok=false;
+    const next=()=>{if(ok)return;m.removeLayer(chain[cur]);cur++;if(cur<chain.length){chain[cur].addTo(m);arm()}else{el.classList.add('nobase')}};
+    chain.forEach(t=>{let f=0;t.on('tileload',()=>{ok=true;el.classList.remove('nobase')});t.on('tileerror',()=>{if(++f===4&&t===chain[cur])next()})});
+    let timer;const arm=()=>{clearTimeout(timer);timer=setTimeout(()=>{if(!ok)next()},6000)};
+    esri.addTo(m);arm();
     const pts=[];
     POI[c.k].forEach(p=>{const mk=L.marker([p[1],p[2]],{icon:L.divIcon({className:'',html:`<div class="pk${p[3]?' st':''}"></div>`,iconSize:[14,14],iconAnchor:[7,7]}),keyboard:false}).addTo(m);mk.bindTooltip(p[0],{permanent:true,direction:'right',className:'lb',offset:[8,0]});pts.push([p[1],p[2]])});
     H.filter(h=>h.k===c.k).forEach(h=>{const mk=L.marker([h.lat,h.lng],{icon:icon(h),title:h.n,zIndexOffset:1000}).addTo(m);mk.on('click',()=>{toggle(h.id);document.querySelector(`.c[data-id="${h.id}"]`)?.scrollIntoView({behavior:'smooth',block:'nearest'})});MK[h.id]=mk;pts.push([h.lat,h.lng])});
