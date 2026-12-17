@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>选酒店 · 巴黎意大利 9 晚</title>
+<meta name="description" content="A hotel picker for a nine-night trip through Milan, Venice, Florence, Rome and Paris. Each city shows six free-cancellation hotels with a photo, guest rating, nightly price and location; tap one per city and a bar at the bottom adds up the total and the share per person. Works like a shortlist or comparison board for booking.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1b2a);--ink:light-dark(#14213d,#e9eef5);--mut:light-dark(#5b6678,#9fb0c4);--line:light-dark(#e3e8ef,#22364d);--card:light-dark(#ffffff,#132539);--deep:#12355b;--acc:#ff6b4a;--accSoft:light-dark(#fff0ec,#3a2420);--ok:light-dark(#0f7a55,#5fd3a5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
+a{color:inherit}
+header{background:var(--deep);color:#fff}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.top{padding-top:36px;padding-bottom:28px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:end}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 12px;font-weight:900}
+.top p{margin:0;color:#c9d6e6;max-width:60ch}
+.route{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.route a{background:rgba(255,255,255,.1);border-radius:999px;padding:8px 14px;text-decoration:none;font-size:14px;white-space:nowrap}
+.route a.done{background:var(--acc);color:#fff}
+.sum{background:rgba(255,255,255,.08);border-radius:16px;padding:20px}
+.sum .big{font-size:clamp(34px,5vw,48px);font-weight:900;line-height:1}
+.sum .row{display:flex;justify-content:space-between;gap:12px;margin-top:10px;color:#c9d6e6;font-size:15px}
+.sum .row b{color:#fff}
+.note{font-size:13px;color:var(--mut);margin:18px 0 0}
+section{padding:34px 0 8px;border-bottom:1px solid var(--line)}
+.ch{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:16px}
+h2{font-size:30px;line-height:1.1;margin:0;font-weight:900}
+.ch span{color:var(--mut)}
+.ch .pick{margin-left:auto;font-weight:700;color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.c{background:var(--card);border:2px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:border-color .15s,transform .15s}
+.c:hover{transform:translateY(-2px)}
+.c.on{border-color:var(--acc);box-shadow:0 6px 20px rgba(255,107,74,.25)}
+.ph{position:relative;aspect-ratio:4/3;background:var(--line)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.sc{position:absolute;left:10px;top:10px;background:var(--deep);color:#fff;font-weight:900;border-radius:10px 10px 10px 2px;padding:4px 9px;font-size:15px}
+.rec{position:absolute;right:10px;top:10px;background:var(--acc);color:#fff;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700}
+.bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.nm{font-weight:700;font-size:17px;line-height:1.3}
+.en{font-size:13px;color:var(--mut)}
+.meta{font-size:14px;color:var(--mut)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.tags i{font-style:normal;font-size:13px;border-radius:6px;padding:1px 7px;background:var(--accSoft);color:var(--ink)}
+.tags i.g{color:var(--ok);background:transparent;border:1px solid currentColor}
+.pr{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px}
+.pr b{font-size:22px}
+.pr small{color:var(--mut);font-size:13px}
+.act{display:flex;gap:8px;margin-top:8px}
+.act button{flex:1;min-height:44px;border-radius:10px;border:2px solid var(--deep);background:transparent;color:var(--ink);font-family:inherit;font-weight:700;font-size:15px;cursor:pointer}
+:root[data-theme=dark] .act button,.act button{border-color:light-dark(var(--deep),#6f93bd)}
+.c.on .act button{background:var(--acc);border-color:var(--acc);color:#fff}
+.act a{min-height:44px;display:flex;align-items:center;padding:0 12px;border-radius:10px;border:1px solid var(--line);text-decoration:none;font-size:14px;white-space:nowrap}
+button:focus-visible,a:focus-visible,.c:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--deep);color:#fff;z-index:5;box-shadow:0 -6px 20px rgba(0,0,0,.2)}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding-top:12px;padding-bottom:12px}
+.bar .t{font-size:24px;font-weight:900}
+.bar .s{color:#c9d6e6;font-size:14px}
+.bar button{margin-left:auto;min-height:44px;border:0;border-radius:10px;background:var(--acc);color:#fff;font-family:inherit;font-weight:700;font-size:15px;padding:0 18px;cursor:pointer}
+.bar .msg{font-size:13px;color:#ffd2c7;width:100%;display:none}
+footer{padding:28px 0 10px;color:var(--mut);font-size:13px}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.bar button{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.c{transition:none}.c:hover{transform:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div>
+      <h1>选酒店：5 个城市，9 晚</h1>
+      <p>每个城市点一家。这些都是 Booking.com 上能免费取消、评分 8 分以上的酒店，位置都在行程里定好的地方。点「选这家」后，底部会算总价。</p>
+      <nav class="route" id="route"></nav>
+    </div>
+    <div class="sum">
+      <div style="color:#c9d6e6;font-size:14px">一间房 9 晚，已选城市合计</div>
+      <div class="big" id="sumBig">¥0</div>
+      <div class="row"><span>每人</span><b id="sumPP">¥0</b></div>
+      <div class="row"><span>另外：城市税（两人，到店付）</span><b>约 €110–140</b></div>
+      <div class="row"><span>每人预算 2 万 − 机票 ¥6,685 − 酒店，还剩</span><b id="sumLeft">—</b></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="main"></main>
+
+<footer class="wrap">
+  2026-12-17 在 Booking.com 查的价格：2 位成人、1 间房、含税，<b>不含城市税</b>：到酒店时另付，按人、按晚收。3–4 星酒店大约是：米兰 €6–7、威尼斯 €3–5（每晚，最多收 5 晚）、佛罗伦萨 €6–7、罗马 €6–7.5（最多收 10 晚）、巴黎 €5.5–8.5（每人每晚）。你们两人 9 晚合计约 <b>€110–140（约 ¥850–1,100）</b>。。价格每天都在变，以预订页为准。照片来自 Booking.com 的酒店页面。订之前在预订页看清楚免费取消的截止日期。
+</footer>
+
+<div class="bar">
+  <div class="wrap">
+    <span class="t" id="barT">还没选</span>
+    <span class="s" id="barS">每个城市点一家</span>
+    <button id="copy" type="button">复制我的选择</button>
+    <span class="msg" id="msg"></span>
+  </div>
+</div>
+
+<script>
+{
+const CITIES=[
+ {k:'mi',n:'米兰',d:'2/7 周日',nights:1,ci:'2027-02-07',co:'2027-02-08',near:'中央火车站一带'},
+ {k:'ve',n:'威尼斯',d:'2/8 周一（狂欢节）',nights:1,ci:'2027-02-08',co:'2027-02-09',near:''},
+ {k:'fi',n:'佛罗伦萨',d:'2/9–2/10',nights:2,ci:'2027-02-09',co:'2027-02-11',near:'新圣母火车站一带'},
+ {k:'ro',n:'罗马',d:'2/11–2/13',nights:3,ci:'2027-02-11',co:'2027-02-14',near:'特米尼火车站一带'},
+ {k:'pa',n:'巴黎',d:'2/14–2/15',nights:2,ci:'2027-02-14',co:'2027-02-16',near:''}
+];
+const H=[
+ ['mi1','Hotel Midway','',8.7,3574,880,'','1 张大床',1,1,'it/midway'],
+ ['mi2','生态城市酒店','Hotel Biocity',8.9,2043,946,'','双人床或 2 张单人床',1,0,'it/biocity'],
+ ['mi3','Joy 124 Hotel Milano','',8.5,3682,821,'','1 张特大床',0,0,'it/joy-124-milano'],
+ ['mi4','iH Hotels Milano Gioia','',8.0,3347,750,'','1 张大床',0,0,'it/ih-hotel-milano-gioia'],
+ ['mi5','索珀格酒店','Hotel Soperga',8.2,8396,933,'','2 张单人床',0,0,'it/soperga'],
+ ['mi6','Agave in Centrale','',9.6,1011,1424,'','1 张大床',0,0,'it/agave-in-centrale'],
+ ['ve1','巴托洛梅奥酒店','Hotel Bartolomeo',9.0,912,1575,'离里亚尔托桥 100 米','双人床或 2 张单人床',0,1,'it/bartolomeo'],
+ ['ve2','Rialto Suite 707','民宿（B&B）',9.0,1321,1335,'离里亚尔托桥 150 米','1 张特大床',0,0,'it/rialto-suite-707'],
+ ['ve3','Antica Locanda Sturion','老宅旅馆',8.8,852,1407,'离里亚尔托桥 100 米','1 张大床',0,0,'it/antica-locanda-sturion-residenza-d-epoca'],
+ ['ve4','里亚托桥酒店','Hotel Rialto',8.4,2564,1834,'离里亚尔托桥 50 米','双人床或 2 张单人床',0,0,'it/rialto'],
+ ['ve5',"Cà dell'Arte Boutique",'精品酒店',9.4,402,2133,'离里亚尔托桥 100 米','双人床或 2 张单人床',0,0,'it/ca-dell-arte-boutique'],
+ ['ve6','H10 Palazzo Canova','',9.4,2426,2348,'离里亚尔托桥 150 米','1 张大床',1,0,'it/h10-palazzo-canova'],
+ ['fi1','C-Hotels Joy','',9.5,1754,941,'','1 张大床',0,1,'it/c-hotels-joy'],
+ ['fi2','卡夫特酒店','Hotel Kraft',9.3,1144,697,'','双人床或 2 张单人床',0,0,'it/kraft'],
+ ['fi3','BB Hotels Smarthotel De Rose','',9.3,1831,816,'','1 张大床',0,0,'it/bb-hotels-smarthotel-de-rose'],
+ ['fi4','行政酒店','Hotel Executive',9.0,1693,814,'','双人床或 2 张单人床',0,0,'it/executive-firenze'],
+ ['fi5','C-Hotels Ambasciatori','',9.0,11126,906,'','双人床或 2 张单人床',0,0,'it/ambasciatorifirenze'],
+ ['fi6','C-Hotels Diplomat','',9.2,3483,1020,'','双人床或 2 张单人床',0,0,'it/diplomatfirenze'],
+ ['ro1','Residenza Mecenate','',9.1,570,950,'','1 张大床',0,1,'it/residenza-mecenate'],
+ ['ro2','特缇酒店','Hotel Teti',8.8,369,836,'','双人床或 2 张单人床',0,0,'it/hoteltetiroma'],
+ ['ro3','Hotel RomAntica','',8.3,2201,864,'','双人床或 2 张单人床',0,0,'it/romantica'],
+ ['ro4','华伦天奴宫酒店','Valentino',8.3,1075,682,'','双人床或 2 张单人床',0,0,'it/valentino-roma'],
+ ['ro5','阿马尔菲酒店','Hotel Amalfi',8.7,1001,1135,'','双人床或 2 张单人床',0,0,'it/amalfi-roma'],
+ ['ro6','UNA Hotels Decò Roma','',8.7,2261,1755,'','1 张大床',0,0,'it/una-roma'],
+ ['pa1','沃尔尼歌剧酒店','Hôtel Volney Opéra',8.6,1644,1268,'离加尼叶歌剧院 200 米','1 张大床',0,1,'fr/ha-tel-volney-opa-c-ra'],
+ ['pa2','赫尔德先生酒店','Hôtel Helder Opéra',8.2,788,959,'离加尼叶歌剧院 200 米','双人床或 2 张单人床',1,0,'fr/helderopera'],
+ ['pa3','Hotel 10 Opéra','by HappyCulture',8.3,1502,1291,'离加尼叶歌剧院 250 米','2 张单人床',0,0,'fr/royal-opera'],
+ ['pa4','道努歌剧酒店','Hôtel Daunou Opéra',8.7,1841,1701,'离加尼叶歌剧院 200 米','双人床或 2 张单人床',0,0,'fr/daunou-opera'],
+ ['pa5','法国安廷歌剧院酒店',"Hôtel France d'Antin Opéra",8.9,1156,1615,'离加尼叶歌剧院 250 米','1 张双人床',0,0,'fr/francedantin'],
+ ['pa6','Chouchou Hotel','',8.7,1312,1984,'离加尼叶歌剧院 200 米','1 张大床',1,0,'fr/chouchou-paris']
+].map(a=>({id:a[0],n:a[1],en:a[2],s:a[3],r:a[4],p:a[5],near:a[6],bed:a[7],nopre:a[8],rec:a[9],slug:a[10],k:a[0].slice(0,2)}));
+const IMG={"mi1": "https://cf.bstatic.com/xdata/images/hotel/square600/428952310.webp?k=feca630d040d995aefa124cb9bd6af4d83641998904246e35c02d114eb20ff50&o=", "mi2": "https://cf.bstatic.com/xdata/images/hotel/square600/673012066.webp?k=123b7dc602af9f38fc6fb4439813c36f621bf0779ab47a5502ec299b282c4912&o=", "mi3": "https://cf.bstatic.com/xdata/images/hotel/square600/683478600.webp?k=3e2af229d622379ab836e261f7419fc1eea5cf180d01dfff363c87c83e32f9a0&o=", "mi4": "https://cf.bstatic.com/xdata/images/hotel/square600/707224594.webp?k=325f6076385ee8074cae8f8289dc5f51323b839d448396bdfc67b7a2c7aeab47&o=", "mi5": "https://cf.bstatic.com/xdata/images/hotel/square600/10520633.webp?k=2a4b75f34b6c290c030da3ed7b05eedf6f6e7f42ea08294640e617b657378f1b&o=", "mi6": "https://cf.bstatic.com/xdata/images/hotel/square600/654419523.webp?k=ab4966373dab63daa109a231b60ec78274d4b06152e5dd9301975471b696434d&o=", "ve1": "https://cf.bstatic.com/xdata/images/hotel/square600/109998590.webp?k=41a17c2cb17ec016adb7ba944e1bcd17ee92b1b8d0bccce71680ca9a9660569a&o=", "ve2": "https://cf.bstatic.com/xdata/images/hotel/square600/665480295.webp?k=ac048e1ef01139269f448a1165d238f9ece796b7e48944e60c8713ff703e4f01&o=", "ve3": "https://cf.bstatic.com/xdata/images/hotel/square600/99248248.webp?k=16030239a0398dacd623944f083b3f753cb3f4ddf7492b10ebd412e973c67517&o=", "ve4": "https://cf.bstatic.com/xdata/images/hotel/square600/216038742.webp?k=7d89c69f231e611c75ec7e8fc2e0a66dd8114cbe3851c15c4799f95d02c00e81&o=", "ve5": "https://cf.bstatic.com/xdata/images/hotel/square600/880319619.webp?k=c9e5ce9756ebfd4e3e6158d61d954fdfbb3012e7042575c06b16b48a4039fd19&o=", "ve6": "https://cf.bstatic.com/xdata/images/hotel/square600/611359603.webp?k=4e4ed958021fffc49487a28e82ba5ff5fbe257322f2f8789aed547b7ab3aa94a&o=", "fi1": "https://cf.bstatic.com/xdata/images/hotel/square600/603232485.webp?k=cfcc5c39049f26020263dabcbc0b7648184c9c7188c28df2e5bbabfaadb88cd4&o=", "fi2": "https://cf.bstatic.com/xdata/images/hotel/square600/766555311.webp?k=9d2d82e891df16e55290f91b77ac99c7da4671e7243d3c0ed9948c601b7afa86&o=", "fi3": "https://cf.bstatic.com/xdata/images/hotel/square600/414763460.webp?k=487c8d999c5909ec5407ccb68f80e52b327b81a0dc73d0aa33a1c1337b8ceef6&o=", "fi4": "https://cf.bstatic.com/xdata/images/hotel/square600/72642489.webp?k=f3a12edf528f5dc6c35dae4d70aad5b313f5970015ac5f4f605c052306ec4c93&o=", "fi5": "https://cf.bstatic.com/xdata/images/hotel/square600/440948954.webp?k=2213c32f941a216ab46af7f73ce922ccf077b4199bce78f19ac3f5071f30cbe3&o=", "fi6": "https://cf.bstatic.com/xdata/images/hotel/square600/71337591.webp?k=cfbcd2a5aecd6b568220d4bdd6373f297ec147f3b3f4cc5187aed3263676dcbb&o=", "ro1": "https://cf.bstatic.com/xdata/images/hotel/square600/931880021.webp?k=82b59da5807daac24672e8f6663cc0e4149b3f0fb112d76a1ef78eb55698344b&o=", "ro2": "https://cf.bstatic.com/xdata/images/hotel/square600/600298856.webp?k=0b7324c239f3c0e0e417614f7ead773350eeafa687e235d86990fa81135a9176&o=", "ro3": "https://cf.bstatic.com/xdata/images/hotel/square600/848344774.webp?k=7827978afb52ad1bb5754ec5a79ef30d3d8b4e4ac99ce68a0082f042731895dd&o=", "ro4": "https://cf.bstatic.com/xdata/images/hotel/square600/240823837.webp?k=23c0cc1ef68659150a6055f2c9d92c6a273458842d7e584162702b17b925dfcf&o=", "ro5": "https://cf.bstatic.com/xdata/images/hotel/square600/279178835.webp?k=607ef80e6cfbcdb59a8aedd4efbd3f0b3bb333a7fce08eb2345afc54ea874fc8&o=", "ro6": "https://cf.bstatic.com/xdata/images/hotel/square600/860060037.webp?k=feff49bd7721cd5576a0fac7bf102031c70345f6387132eb068f6c301354f8a3&o=", "pa1": "https://cf.bstatic.com/xdata/images/hotel/square600/227131121.webp?k=196c5fb8018c23eb9d677fede665ea6711ca49f61723832ca20a27411fe0ba43&o=", "pa2": "https://cf.bstatic.com/xdata/images/hotel/square600/243102423.webp?k=095daad4479662f06c2ecdd49b517f8d1335f9a22a53b29a71fb31f8c932f935&o=", "pa3": "https://cf.bstatic.com/xdata/images/hotel/square600/284660627.webp?k=7c768cfc35f3c2eac2eace2a6386c91eacb0c370a9f8a32ac8e0bfbbdb4b353a&o=", "pa4": "https://cf.bstatic.com/xdata/images/hotel/square600/268061237.webp?k=2e1f4de825bb5d4c83e47bfbc7650980260fa277d80ceed91641aeda2f7faa10&o=", "pa5": "https://cf.bstatic.com/xdata/images/hotel/square600/227338542.webp?k=4f0f94170af25a894e29c081dcd2c4259f2c0ea3d6e0d32d0084fd7dd1bca6eb&o=", "pa6": "https://cf.bstatic.com/xdata/images/hotel/square600/268776085.webp?k=e55543651fc26ae02cf044bcce9be043123adac3463f6993fa8f247660bb8505&o="};
+const KEY='pi-hotels-v1';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>'¥'+Math.round(n).toLocaleString('en-US');
+let pick={};
+try{pick=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+const hot=window.claude?.hot;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(pick))}catch(e){}};
+const city=k=>CITIES.find(c=>c.k===k);
+const link=h=>{const c=city(h.k);return `https://www.booking.com/hotel/${h.slug}.zh-cn.html?checkin=${c.ci}&checkout=${c.co}&group_adults=2&no_rooms=1&group_children=0&selected_currency=CNY`};
+
+function render(){
+  document.getElementById('main').innerHTML=CITIES.map(c=>{
+    const hs=H.filter(h=>h.k===c.k);
+    const chosen=hs.find(h=>h.id===pick[c.k]);
+    return `<section id="${c.k}"><div class="ch"><h2>${c.n}</h2><span>${c.d} · ${c.nights} 晚${c.near?' · '+c.near:''}</span><span class="pick">${chosen?'已选：'+esc(chosen.n)+' · '+fmt(chosen.p*c.nights):''}</span></div><div class="grid">`+
+    hs.map(h=>`<article class="c${pick[c.k]===h.id?' on':''}" data-id="${h.id}" tabindex="0" aria-pressed="${pick[c.k]===h.id}">
+      <div class="ph"><img src="${IMG[h.id]}" referrerpolicy="no-referrer" alt="${esc(h.n)}" loading="lazy"><span class="sc">${h.s.toFixed(1)}</span>${h.rec?'<span class="rec">我的推荐</span>':''}</div>
+      <div class="bd"><div class="nm">${esc(h.n)}</div>${h.en?`<div class="en">${esc(h.en)}</div>`:''}
+      <div class="meta">${h.r.toLocaleString('en-US')} 条点评${h.near?' · '+esc(h.near):''}</div>
+      <div class="tags"><i class="g">免费取消</i>${h.nopre?'<i class="g">无需预付</i>':''}<i>${esc(h.bed)}</i></div>
+      <div class="pr"><span><b>${fmt(h.p)}</b> <small>/晚</small></span><small>${c.nights>1?c.nights+' 晚 '+fmt(h.p*c.nights):''}</small></div>
+      <div class="act"><button type="button" data-sel="${h.id}">${pick[c.k]===h.id?'✓ 已选':'选这家'}</button><a href="${esc(link(h))}" target="_blank" rel="noopener">Booking ↗</a></div></div></article>`).join('')+`</div></section>`;
+  }).join('');
+  document.getElementById('route').innerHTML=CITIES.map(c=>`<a href="#${c.k}" class="${pick[c.k]?'done':''}">${pick[c.k]?'✓ ':''}${c.n} ${c.nights} 晚</a>`).join('');
+  const sel=CITIES.map(c=>({c,h:H.find(h=>h.id===pick[c.k])})).filter(x=>x.h);
+  const tot=sel.reduce((a,x)=>a+x.h.p*x.c.nights,0);
+  document.getElementById('sumBig').textContent=fmt(tot);
+  document.getElementById('sumPP').textContent=fmt(tot/2);
+  document.getElementById('sumLeft').textContent=sel.length===5?fmt(20000-6685-tot/2):'选完 5 个城市后显示';
+  document.getElementById('barT').textContent=sel.length?`${fmt(tot)} · 每人 ${fmt(tot/2)}`:'还没选';
+  document.getElementById('barS').textContent=sel.length===5?'5 个城市都选好了':`已选 ${sel.length}/5 个城市`;
+}
+function toggle(id){const h=H.find(x=>x.id===id);if(!h)return;pick[h.k]=pick[h.k]===id?undefined:id;if(!pick[h.k])delete pick[h.k];save();hot?.snapshot?.(()=>({pick}));render()}
+document.getElementById('main').addEventListener('click',e=>{
+  if(e.target.closest('a'))return;
+  const card=e.target.closest('.c');if(card)toggle(card.dataset.id);
+});
+document.getElementById('main').addEventListener('keydown',e=>{
+  const card=e.target.closest('.c');if(card&&(e.key==='Enter'||e.key===' ')&&e.target===card){e.preventDefault();toggle(card.dataset.id)}
+});
+document.getElementById('copy').addEventListener('click',async()=>{
+  const lines=CITIES.map(c=>{const h=H.find(x=>x.id===pick[c.k]);return h?`${c.n}（${c.d}，${c.nights}晚）：${h.n}${h.en?' / '+h.en:''}，${fmt(h.p)}/晚，共${fmt(h.p*c.nights)}`:`${c.n}：还没选`});
+  const tot=CITIES.reduce((a,c)=>{const h=H.find(x=>x.id===pick[c.k]);return a+(h?h.p*c.nights:0)},0);
+  const text=lines.join('\n')+`\n合计 ${fmt(tot)}，每人 ${fmt(tot/2)}`;
+  const m=document.getElementById('msg');m.style.display='block';
+  try{await navigator.clipboard.writeText(text);m.textContent='已复制，可以直接粘贴发给妈妈或者发给我。'}
+  catch(err){m.textContent=text.replace(/\n/g,' ｜ ')}
+});
+addEventListener('claude:export',e=>e.detail.setRows('#main',H.map(h=>({城市:city(h.k).n,酒店:h.n+(h.en?' / '+h.en:''),评分:h.s,每晚:h.p,位置:h.near||city(h.k).near,已选:pick[h.k]===h.id?'是':'',链接:link(h)}))));
+const start=d=>{if(d&&d.pick)pick=d.pick;render()};
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
