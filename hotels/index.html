@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>选酒店 · 巴黎意大利 9 晚</title>
 <meta name="description" content="A hotel picker for a nine-night trip through Milan, Venice, Florence, Rome and Paris. Each city shows six free-cancellation hotels with a photo, guest rating, nightly price and location; tap one per city and a bar at the bottom adds up the total and the share per person. Works like a shortlist or comparison board for booking.">
+<link rel="stylesheet" href="vendor/leaflet.css">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1b2a);--ink:light-dark(#14213d,#e9eef5);--mut:light-dark(#5b6678,#9fb0c4);--line:light-dark(#e3e8ef,#22364d);--card:light-dark(#ffffff,#132539);--deep:#12355b;--acc:#ff6b4a;--accSoft:light-dark(#fff0ec,#3a2420);--ok:light-dark(#0f7a55,#5fd3a5)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -59,6 +60,17 @@ button:focus-visible,a:focus-visible,.c:focus-visible{outline:3px solid var(--ac
 .bar .s{color:#c9d6e6;font-size:14px}
 .bar button{margin-left:auto;min-height:44px;border:0;border-radius:10px;background:var(--acc);color:#fff;font-family:inherit;font-weight:700;font-size:15px;padding:0 18px;cursor:pointer}
 .bar .msg{font-size:13px;color:#ffd2c7;width:100%;display:none}
+.map{height:340px;border-radius:16px;overflow:hidden;margin-bottom:16px;border:1px solid var(--line);z-index:0}
+.mk{width:28px;height:28px;border-radius:50%;background:#12355b;color:#fff;font:700 14px/24px system-ui,sans-serif;text-align:center;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.mk.on{background:#ff6b4a;width:34px;height:34px;line-height:30px;font-size:16px}
+.pk{width:14px;height:14px;border-radius:3px;background:#fff;border:3px solid #ff6b4a}
+.pk.st{background:#12355b;border-color:#fff;border-radius:50%}
+.leaflet-tooltip.lb{background:rgba(255,255,255,.92);border:0;box-shadow:none;color:#14213d;font:600 12px/1.2 "Noto Sans SC","PingFang SC",sans-serif;padding:2px 5px}
+.leaflet-tooltip.lb::before{display:none}
+.no{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--deep);color:#fff;font-size:13px;font-weight:700;margin-right:6px;vertical-align:2px}
+.c.on .no{background:var(--acc)}
+.mbtn{min-height:40px;padding:0 14px;border:0;border-radius:10px;background:#12355b;color:#fff;font:700 14px/1 "Noto Sans SC","PingFang SC",sans-serif;cursor:pointer;box-shadow:0 1px 5px rgba(0,0,0,.3)}
+.addr{font-size:13px;color:var(--mut)}
 footer{padding:28px 0 10px;color:var(--mut);font-size:13px}
 @media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.bar button{margin-left:0}}
 @media(prefers-reduced-motion:reduce){.c{transition:none}.c:hover{transform:none}}
@@ -97,6 +109,7 @@ footer{padding:28px 0 10px;color:var(--mut);font-size:13px}
   </div>
 </div>
 
+<script src="vendor/leaflet.js"></script>
 <script>
 {
 const CITIES=[
@@ -139,6 +152,11 @@ const H=[
  ['pa6','Chouchou Hotel','',8.7,1312,1984,'离加尼叶歌剧院 200 米','1 张大床',1,0,'fr/chouchou-paris']
 ].map(a=>({id:a[0],n:a[1],en:a[2],s:a[3],r:a[4],p:a[5],near:a[6],bed:a[7],nopre:a[8],rec:a[9],slug:a[10],k:a[0].slice(0,2)}));
 const IMG={"mi1": "https://cf.bstatic.com/xdata/images/hotel/square600/428952310.webp?k=feca630d040d995aefa124cb9bd6af4d83641998904246e35c02d114eb20ff50&o=", "mi2": "https://cf.bstatic.com/xdata/images/hotel/square600/673012066.webp?k=123b7dc602af9f38fc6fb4439813c36f621bf0779ab47a5502ec299b282c4912&o=", "mi3": "https://cf.bstatic.com/xdata/images/hotel/square600/683478600.webp?k=3e2af229d622379ab836e261f7419fc1eea5cf180d01dfff363c87c83e32f9a0&o=", "mi4": "https://cf.bstatic.com/xdata/images/hotel/square600/707224594.webp?k=325f6076385ee8074cae8f8289dc5f51323b839d448396bdfc67b7a2c7aeab47&o=", "mi5": "https://cf.bstatic.com/xdata/images/hotel/square600/10520633.webp?k=2a4b75f34b6c290c030da3ed7b05eedf6f6e7f42ea08294640e617b657378f1b&o=", "mi6": "https://cf.bstatic.com/xdata/images/hotel/square600/654419523.webp?k=ab4966373dab63daa109a231b60ec78274d4b06152e5dd9301975471b696434d&o=", "ve1": "https://cf.bstatic.com/xdata/images/hotel/square600/109998590.webp?k=41a17c2cb17ec016adb7ba944e1bcd17ee92b1b8d0bccce71680ca9a9660569a&o=", "ve2": "https://cf.bstatic.com/xdata/images/hotel/square600/665480295.webp?k=ac048e1ef01139269f448a1165d238f9ece796b7e48944e60c8713ff703e4f01&o=", "ve3": "https://cf.bstatic.com/xdata/images/hotel/square600/99248248.webp?k=16030239a0398dacd623944f083b3f753cb3f4ddf7492b10ebd412e973c67517&o=", "ve4": "https://cf.bstatic.com/xdata/images/hotel/square600/216038742.webp?k=7d89c69f231e611c75ec7e8fc2e0a66dd8114cbe3851c15c4799f95d02c00e81&o=", "ve5": "https://cf.bstatic.com/xdata/images/hotel/square600/880319619.webp?k=c9e5ce9756ebfd4e3e6158d61d954fdfbb3012e7042575c06b16b48a4039fd19&o=", "ve6": "https://cf.bstatic.com/xdata/images/hotel/square600/611359603.webp?k=4e4ed958021fffc49487a28e82ba5ff5fbe257322f2f8789aed547b7ab3aa94a&o=", "fi1": "https://cf.bstatic.com/xdata/images/hotel/square600/603232485.webp?k=cfcc5c39049f26020263dabcbc0b7648184c9c7188c28df2e5bbabfaadb88cd4&o=", "fi2": "https://cf.bstatic.com/xdata/images/hotel/square600/766555311.webp?k=9d2d82e891df16e55290f91b77ac99c7da4671e7243d3c0ed9948c601b7afa86&o=", "fi3": "https://cf.bstatic.com/xdata/images/hotel/square600/414763460.webp?k=487c8d999c5909ec5407ccb68f80e52b327b81a0dc73d0aa33a1c1337b8ceef6&o=", "fi4": "https://cf.bstatic.com/xdata/images/hotel/square600/72642489.webp?k=f3a12edf528f5dc6c35dae4d70aad5b313f5970015ac5f4f605c052306ec4c93&o=", "fi5": "https://cf.bstatic.com/xdata/images/hotel/square600/440948954.webp?k=2213c32f941a216ab46af7f73ce922ccf077b4199bce78f19ac3f5071f30cbe3&o=", "fi6": "https://cf.bstatic.com/xdata/images/hotel/square600/71337591.webp?k=cfbcd2a5aecd6b568220d4bdd6373f297ec147f3b3f4cc5187aed3263676dcbb&o=", "ro1": "https://cf.bstatic.com/xdata/images/hotel/square600/931880021.webp?k=82b59da5807daac24672e8f6663cc0e4149b3f0fb112d76a1ef78eb55698344b&o=", "ro2": "https://cf.bstatic.com/xdata/images/hotel/square600/600298856.webp?k=0b7324c239f3c0e0e417614f7ead773350eeafa687e235d86990fa81135a9176&o=", "ro3": "https://cf.bstatic.com/xdata/images/hotel/square600/848344774.webp?k=7827978afb52ad1bb5754ec5a79ef30d3d8b4e4ac99ce68a0082f042731895dd&o=", "ro4": "https://cf.bstatic.com/xdata/images/hotel/square600/240823837.webp?k=23c0cc1ef68659150a6055f2c9d92c6a273458842d7e584162702b17b925dfcf&o=", "ro5": "https://cf.bstatic.com/xdata/images/hotel/square600/279178835.webp?k=607ef80e6cfbcdb59a8aedd4efbd3f0b3bb333a7fce08eb2345afc54ea874fc8&o=", "ro6": "https://cf.bstatic.com/xdata/images/hotel/square600/860060037.webp?k=feff49bd7721cd5576a0fac7bf102031c70345f6387132eb068f6c301354f8a3&o=", "pa1": "https://cf.bstatic.com/xdata/images/hotel/square600/227131121.webp?k=196c5fb8018c23eb9d677fede665ea6711ca49f61723832ca20a27411fe0ba43&o=", "pa2": "https://cf.bstatic.com/xdata/images/hotel/square600/243102423.webp?k=095daad4479662f06c2ecdd49b517f8d1335f9a22a53b29a71fb31f8c932f935&o=", "pa3": "https://cf.bstatic.com/xdata/images/hotel/square600/284660627.webp?k=7c768cfc35f3c2eac2eace2a6386c91eacb0c370a9f8a32ac8e0bfbbdb4b353a&o=", "pa4": "https://cf.bstatic.com/xdata/images/hotel/square600/268061237.webp?k=2e1f4de825bb5d4c83e47bfbc7650980260fa277d80ceed91641aeda2f7faa10&o=", "pa5": "https://cf.bstatic.com/xdata/images/hotel/square600/227338542.webp?k=4f0f94170af25a894e29c081dcd2c4259f2c0ea3d6e0d32d0084fd7dd1bca6eb&o=", "pa6": "https://cf.bstatic.com/xdata/images/hotel/square600/268776085.webp?k=e55543651fc26ae02cf044bcce9be043123adac3463f6993fa8f247660bb8505&o="};
+const COORD={"mi1": [45.487873, 9.203969, "Via Giovanni Battista Sammartini 15, 20125 Milano"], "mi2": [45.492486, 9.206624, "Via Edolo 18, 20125 Milano"], "mi3": [45.493449, 9.206036, "Via Melchiorre Gioia 124, 20125 Milano"], "mi4": [45.49919, 9.205551, "Via della Giustizia 10/D, 20125 Milano"], "mi5": [45.48845, 9.210172, "Via Soperga 24, 20127 Milano"], "mi6": [45.488352, 9.204926, "Via Giovanni Battista Sammartini 19, 20125 Milano"], "ve1": [45.437982, 12.337314, "Calle dell'Orso 5494, San Marco, 30124 Venezia"], "ve2": [45.437568, 12.334162, "San Polo 707, 30125 Venezia"], "ve3": [45.437565, 12.334483, "Calle del Sturion 679, San Polo, 30125 Venezia"], "ve4": [45.437611, 12.335841, "Riva del Ferro, San Marco, 30124 Venezia"], "ve5": [45.437535, 12.337161, "San Marco 5303, 30124 Venezia"], "ve6": [45.437462, 12.334515, "Riva del Vin 744, San Polo, 30125 Venezia"], "fi1": [43.776355, 11.245599, "Via degli Orti Oricellari 30, 50123 Firenze"], "fi2": [43.774707, 11.241481, "Via Solferino 2, 50123 Firenze"], "fi3": [43.774585, 11.240845, "Via Solferino 5, 50123 Firenze"], "fi4": [43.774239, 11.242549, "Via Curtatone 5, 50123 Firenze"], "fi5": [43.776441, 11.246229, "Via Luigi Alamanni 3, 50123 Firenze"], "fi6": [43.776364, 11.246324, "Via Luigi Alamanni 9, 50123 Firenze"], "ro1": [41.896615, 12.50026, "Via Carlo Alberto 13, 00185 Roma"], "ro2": [41.898996, 12.500312, "Via Principe Amedeo 76, 00185 Roma"], "ro3": [41.89834, 12.500724, "Via Principe Amedeo 77, 00185 Roma"], "ro4": [41.8988, 12.501613, "Via Filippo Turati 34, 00185 Roma"], "ro5": [41.896643, 12.499424, "Via Merulana 278, 00185 Roma"], "ro6": [41.899912, 12.499798, "Via Giovanni Amendola 57, 00185 Roma"], "pa1": [48.869804, 2.330256, "11 Rue Volney, 75002 Paris"], "pa2": [48.87144, 2.334904, "4 Rue du Helder, 75009 Paris"], "pa3": [48.87191, 2.335015, "10 Rue du Helder, 75009 Paris"], "pa4": [48.869333, 2.332169, "6 Rue Daunou, 75002 Paris"], "pa5": [48.869323, 2.333976, "22 Rue d'Antin, 75002 Paris"], "pa6": [48.872038, 2.334827, "11 Rue du Helder, 75009 Paris"]};
+const POI={"mi": [["米兰中央火车站", 45.4861, 9.2045, 1], ["米兰大教堂", 45.4642, 9.1916, 0], ["最后的晚餐", 45.4659, 9.1709, 0]], "ve": [["圣卢西亚火车站", 45.441, 12.321, 1], ["里亚尔托桥", 45.438, 12.3359, 0], ["圣马可广场", 45.4341, 12.3388, 0], ["玻璃岛船码头 F.te Nove", 45.4419, 12.3424, 0]], "fi": [["新圣母火车站", 43.7765, 11.248, 1], ["圣母百花大教堂", 43.7731, 11.256, 0], ["学院美术馆", 43.7768, 11.2586, 0], ["乌菲兹美术馆", 43.7678, 11.2553, 0], ["老桥", 43.768, 11.2531, 0], ["中央市场", 43.7764, 11.2532, 0]], "ro": [["特米尼火车站", 41.901, 12.5016, 1], ["斗兽场", 41.8902, 12.4922, 0], ["许愿池", 41.9009, 12.4833, 0], ["万神殿", 41.8986, 12.4769, 0], ["西班牙台阶", 41.906, 12.4828, 0], ["梵蒂冈博物馆", 41.9065, 12.4536, 0]], "pa": [["机场大巴站", 48.8716, 2.329, 1], ["加尼叶歌剧院", 48.872, 2.3316, 0], ["老佛爷百货", 48.8738, 2.332, 0], ["卢浮宫", 48.8606, 2.3376, 0], ["巴黎圣母院", 48.853, 2.3499, 0], ["埃菲尔铁塔", 48.8584, 2.2945, 0]]};
+H.forEach((x,i)=>{const c=COORD[x.id];x.lat=c[0];x.lng=c[1];x.addr=c[2];x.no=+x.id.slice(2)});
+const dist=(a,b,c,d)=>{const R=6371e3,r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return Math.sqrt(x*x+y*y)*R};
+const walk=m=>m<1000?`${Math.round(m/50)*50} 米`:`${(m/1000).toFixed(1)} 公里`;
 const KEY='pi-hotels-v1';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>'¥'+Math.round(n).toLocaleString('en-US');
@@ -149,19 +167,23 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(pick))}catch(e){}};
 const city=k=>CITIES.find(c=>c.k===k);
 const link=h=>{const c=city(h.k);return `https://www.booking.com/hotel/${h.slug}.zh-cn.html?checkin=${c.ci}&checkout=${c.co}&group_adults=2&no_rooms=1&group_children=0&selected_currency=CNY`};
 
+let built=false;
 function render(){
+  const keep=built?[...document.querySelectorAll('.map')].map(m=>[m.id,m]):[];
   document.getElementById('main').innerHTML=CITIES.map(c=>{
     const hs=H.filter(h=>h.k===c.k);
     const chosen=hs.find(h=>h.id===pick[c.k]);
-    return `<section id="${c.k}"><div class="ch"><h2>${c.n}</h2><span>${c.d} · ${c.nights} 晚${c.near?' · '+c.near:''}</span><span class="pick">${chosen?'已选：'+esc(chosen.n)+' · '+fmt(chosen.p*c.nights):''}</span></div><div class="grid">`+
+    return `<section id="${c.k}"><div class="ch"><h2>${c.n}</h2><span>${c.d} · ${c.nights} 晚${c.near?' · '+c.near:''}</span><span class="pick">${chosen?'已选：'+esc(chosen.n)+' · '+fmt(chosen.p*c.nights):''}</span></div><div class="map" id="map-${c.k}"></div><div class="grid">`+
     hs.map(h=>`<article class="c${pick[c.k]===h.id?' on':''}" data-id="${h.id}" tabindex="0" aria-pressed="${pick[c.k]===h.id}">
       <div class="ph"><img src="${IMG[h.id]}" referrerpolicy="no-referrer" alt="${esc(h.n)}" loading="lazy"><span class="sc">${h.s.toFixed(1)}</span>${h.rec?'<span class="rec">我的推荐</span>':''}</div>
-      <div class="bd"><div class="nm">${esc(h.n)}</div>${h.en?`<div class="en">${esc(h.en)}</div>`:''}
-      <div class="meta">${h.r.toLocaleString('en-US')} 条点评${h.near?' · '+esc(h.near):''}</div>
+      <div class="bd"><div class="nm"><span class="no">${h.no}</span>${esc(h.n)}</div>${h.en?`<div class="en">${esc(h.en)}</div>`:''}
+      <div class="meta">${h.r.toLocaleString('en-US')} 条点评 · ${(()=>{const s=POI[h.k].find(p=>p[3]);return '离'+s[0].replace(/（.*）/,'')+'直线 '+walk(dist(h.lat,h.lng,s[1],s[2]))})()}</div><div class="addr">${esc(h.addr)}</div>
       <div class="tags"><i class="g">免费取消</i>${h.nopre?'<i class="g">无需预付</i>':''}<i>${esc(h.bed)}</i></div>
       <div class="pr"><span><b>${fmt(h.p)}</b> <small>/晚</small></span><small>${c.nights>1?c.nights+' 晚 '+fmt(h.p*c.nights):''}</small></div>
       <div class="act"><button type="button" data-sel="${h.id}">${pick[c.k]===h.id?'✓ 已选':'选这家'}</button><a href="${esc(link(h))}" target="_blank" rel="noopener">Booking ↗</a></div></div></article>`).join('')+`</div></section>`;
   }).join('');
+  keep.forEach(([id,m])=>{const n=document.getElementById(id);n&&n.replaceWith(m)});
+  if(!built){built=true;initMaps()} else updateMarkers();
   document.getElementById('route').innerHTML=CITIES.map(c=>`<a href="#${c.k}" class="${pick[c.k]?'done':''}">${pick[c.k]?'✓ ':''}${c.n} ${c.nights} 晚</a>`).join('');
   const sel=CITIES.map(c=>({c,h:H.find(h=>h.id===pick[c.k])})).filter(x=>x.h);
   const tot=sel.reduce((a,x)=>a+x.h.p*x.c.nights,0);
@@ -171,6 +193,29 @@ function render(){
   document.getElementById('barT').textContent=sel.length?`${fmt(tot)} · 每人 ${fmt(tot/2)}`:'还没选';
   document.getElementById('barS').textContent=sel.length===5?'5 个城市都选好了':`已选 ${sel.length}/5 个城市`;
 }
+
+const MK={};
+function icon(h){return L.divIcon({className:'',html:`<div class="mk${pick[h.k]===h.id?' on':''}">${h.no}</div>`,iconSize:pick[h.k]===h.id?[34,34]:[28,28],iconAnchor:pick[h.k]===h.id?[17,17]:[14,14]})}
+function initMaps(){
+  if(!window.L){document.querySelectorAll('.map').forEach(m=>m.style.display='none');return}
+  CITIES.forEach(c=>{
+    const el=document.getElementById('map-'+c.k);if(!el)return;
+    const m=L.map(el,{scrollWheelZoom:false,zoomControl:true});
+    const esri=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles © Esri'});
+    const osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'});
+    let fails=0;esri.on('tileerror',()=>{if(++fails===4&&!m.hasLayer(osm)){m.removeLayer(esri);osm.addTo(m)}});
+    esri.addTo(m);
+    const pts=[];
+    POI[c.k].forEach(p=>{const mk=L.marker([p[1],p[2]],{icon:L.divIcon({className:'',html:`<div class="pk${p[3]?' st':''}"></div>`,iconSize:[14,14],iconAnchor:[7,7]}),keyboard:false}).addTo(m);mk.bindTooltip(p[0],{permanent:true,direction:'right',className:'lb',offset:[8,0]});pts.push([p[1],p[2]])});
+    H.filter(h=>h.k===c.k).forEach(h=>{const mk=L.marker([h.lat,h.lng],{icon:icon(h),title:h.n,zIndexOffset:1000}).addTo(m);mk.on('click',()=>{toggle(h.id);document.querySelector(`.c[data-id="${h.id}"]`)?.scrollIntoView({behavior:'smooth',block:'nearest'})});MK[h.id]=mk;pts.push([h.lat,h.lng])});
+    const near=H.filter(h=>h.k===c.k).map(h=>[h.lat,h.lng]).concat(POI[c.k].filter(p=>p[3]).map(p=>[p[1],p[2]]));
+    const home=()=>m.fitBounds(near,{padding:[40,40],maxZoom:17});home();
+    let wide=false;const Btn=L.Control.extend({onAdd(){const b=L.DomUtil.create('button','mbtn');b.type='button';b.textContent='看周边景点';L.DomEvent.disableClickPropagation(b);b.onclick=()=>{wide=!wide;wide?m.fitBounds(pts,{padding:[30,30]}):home();b.textContent=wide?'回到酒店附近':'看周边景点'};return b}});
+    new Btn({position:'topright'}).addTo(m);
+    new ResizeObserver(()=>m.invalidateSize()).observe(el);
+  });
+}
+function updateMarkers(){H.forEach(h=>{const mk=MK[h.id];if(mk){mk.setIcon(icon(h));mk.setZIndexOffset(pick[h.k]===h.id?2000:1000)}})}
 function toggle(id){const h=H.find(x=>x.id===id);if(!h)return;pick[h.k]=pick[h.k]===id?undefined:id;if(!pick[h.k])delete pick[h.k];save();hot?.snapshot?.(()=>({pick}));render()}
 document.getElementById('main').addEventListener('click',e=>{
   if(e.target.closest('a'))return;
@@ -187,7 +232,7 @@ document.getElementById('copy').addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText(text);m.textContent='已复制，可以直接粘贴发给妈妈或者发给我。'}
   catch(err){m.textContent=text.replace(/\n/g,' ｜ ')}
 });
-addEventListener('claude:export',e=>e.detail.setRows('#main',H.map(h=>({城市:city(h.k).n,酒店:h.n+(h.en?' / '+h.en:''),评分:h.s,每晚:h.p,位置:h.near||city(h.k).near,已选:pick[h.k]===h.id?'是':'',链接:link(h)}))));
+addEventListener('claude:export',e=>e.detail.setRows('#main',H.map(h=>({城市:city(h.k).n,酒店:h.n+(h.en?' / '+h.en:''),评分:h.s,每晚:h.p,地址:h.addr,已选:pick[h.k]===h.id?'是':'',链接:link(h)}))));
 const start=d=>{if(d&&d.pick)pick=d.pick;render()};
 hot?.ready?hot.ready(start):start(hot?.data);
 }
