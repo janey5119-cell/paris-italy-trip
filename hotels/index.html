@@ -179,10 +179,14 @@ COORD.ro23[2]='Via Agostino Depretis 45a, 00184 Roma';
 H.push({id:'ve7',n:'博洛尼亚贝斯特韦斯特盛品酒店',en:'Best Western Plus Hotel Bologna · 梅斯特雷',s:8.7,r:2071,p:1218,orig:1353,dl:'2月7日',near:'',bed:'1 张大床 + 1 张单人床（典雅大号床间）',nopre:0,rec:0,slug:'it/bestwestern',k:'ve',tags:['24㎡','不在主岛','2/5 前不用付款','没有拖鞋和瓶装水'],nt:'梅斯特雷火车站正对面（不到 100 米）· 坐火车一站到主岛'});
 IMG.ve7='https://cf.bstatic.com/xdata/images/hotel/max1024x768/449792897.jpg?k=19ec2e922e945fccba31cc5f9b17a72b19cf368207c3d0e7ea0c56bff458c9ad&o=';
 COORD.ve7=[45.48299,12.232191,'Via Piave 214, 30171 Venezia Mestre'];
+// 2026-12-21 米兰决定：UNA Hotels Century。价格=Booking Genius 灵活价 ¥1382 + 10% 增值税（经典双人小型套房，2 张单床）
+H.push({id:'mi7',n:'乌纳世纪米兰酒店',en:'UNA Hotels Century Milano · 中央车站',s:8.7,r:1995,p:1520,orig:1690,dl:'2月6日',near:'',bed:'2 张单人床（经典双人小型套房）',nopre:0,rec:0,slug:'it/centurytower',k:'mi',tags:['25㎡','房间大、安静','2/4 前不用付款','含早 +¥129','门口有电车，入住办得慢'],nt:'中央车站步行约 7 分钟 · Centrale 地铁站 310 米'});
+IMG.mi7='https://cf.bstatic.com/xdata/images/hotel/max1024x768/62254878.jpg?k=d75d5dc0c97d6cf369c81b9f11efa58ea297cd0c6f568af97c14e76d8e5645b2&o=';
+COORD.mi7=[45.484673,9.200312,'Via Fabio Filzi 25/B, 20124 Milano'];
 Object.assign(H.find(h=>h.id==='ro23'),{bed:'1 张 1.6 米大床（没有双床房）',tags:['24 小时前台','露台酒吧','房间没有烧水壶和拖鞋']});
 // 携程对比价（2026-12-19，黄金贵宾价，含税/费，不含城市税）：[携程酒店ID, 每晚价, 取消说明, 是否比 Booking 便宜且可退]
-const CT={"fi1":[7911720,886,"2月1日前可免费取消",0],"ro5":[761247,1204,"2月7日前可免费取消",0],"ro22":[760936,1480,"2月8日 16:00 前可免费取消",1],"ro21":[2645626,1438,"含早，不可取消",0],"ro23":[131771596,1242,"仅下单后 24 小时内可取消",0],"pa1":[730390,1224,"2月12日前可免费取消",0],"mi1":[0],"ve1":[0],"ve7":[2802263,1217,"2月7日 16:00 前可免费取消",0],"pa7":[729942,1395,"这是不可取消价；可取消价 ¥1781（2/13 23:59 前）",0]};
-const CTD={ve:["2027-02-08","2027-02-09"],fi:["2027-02-09","2027-02-11"],ro:["2027-02-11","2027-02-14"],pa:["2027-02-14","2027-02-16"]};
+const CT={"mi7":[764373,1454,"1月24日 18:00 前可免费取消（比 Booking 早）",0],"fi1":[7911720,886,"2月1日前可免费取消",0],"ro5":[761247,1204,"2月7日前可免费取消",0],"ro22":[760936,1480,"2月8日 16:00 前可免费取消",1],"ro21":[2645626,1438,"含早，不可取消",0],"ro23":[131771596,1242,"仅下单后 24 小时内可取消",0],"pa1":[730390,1224,"2月12日前可免费取消",0],"mi1":[0],"ve1":[0],"ve7":[2802263,1217,"2月7日 16:00 前可免费取消",0],"pa7":[729942,1395,"这是不可取消价；可取消价 ¥1781（2/13 23:59 前）",0]};
+const CTD={mi:["2027-02-07","2027-02-08"],ve:["2027-02-08","2027-02-09"],fi:["2027-02-09","2027-02-11"],ro:["2027-02-11","2027-02-14"],pa:["2027-02-14","2027-02-16"]};
 const ctLine=h=>{const c=CT[h.id];if(!c)return '';if(!c[0])return '<div class="ct">携程：搜不到这家</div>';const d=CTD[h.k];const u=`https://hotels.ctrip.com/hotels/detail/?hotelId=${c[0]}&checkIn=${d[0]}&checkOut=${d[1]}&adult=2&crn=1&curr=CNY`;return `<div class="ct${c[3]?' win':''}">携程 <b>${fmt(c[1])}</b>/晚 · ${c[2]}${c[3]?' · <b>携程更便宜，约省 '+fmt((h.p-c[1])*3)+'</b>':''} · <a href="${u}" target="_blank" rel="noopener">携程 ↗</a></div>`};
 H.forEach((x,i)=>{const c=COORD[x.id];x.lat=c[0];x.lng=c[1];x.addr=c[2];x.no=+x.id.slice(2)});
 const dist=(a,b,c,d)=>{const R=6371e3,r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return Math.sqrt(x*x+y*y)*R};
@@ -194,6 +198,7 @@ let pick={};
 try{pick=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
 if(!pick._b1){pick.ro='ro23';pick.pa='pa7';pick._b1=1;try{localStorage.setItem(KEY,JSON.stringify(pick))}catch(e){}}
 if(!pick._b2){pick.ve='ve7';pick._b2=1;try{localStorage.setItem(KEY,JSON.stringify(pick))}catch(e){}}
+if(!pick._b3){pick.mi='mi7';pick._b3=1;try{localStorage.setItem(KEY,JSON.stringify(pick))}catch(e){}}
 const hot=window.claude?.hot;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(pick))}catch(e){}};
 const city=k=>CITIES.find(c=>c.k===k);
