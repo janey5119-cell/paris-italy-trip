@@ -342,7 +342,7 @@ function renderCost(){
   const rr=document.getElementById('iRate'),bb=document.getElementById('iBud');
   rr.onchange=()=>{const v=+rr.value;if(v>0){st.rate=v;save();renderCost();bar()}};
   bb.onchange=()=>{const v=+bb.value;if(v>=0){st.budget=v;save();renderCost();bar()}};
-  document.querySelectorAll('.money-edit').forEach(inp=>inp.onchange=()=>{const {key,field}=inp.dataset;st.costOverrides[key]=st.costOverrides[key]||{};st.costOverrides[key][field]=Math.max(0,+inp.value||0);save();renderCost();bar()});
+  document.querySelectorAll('.money-edit').forEach(inp=>{const apply=()=>{const {key,field}=inp.dataset;if(!key||!field)return;st.costOverrides[key]=st.costOverrides[key]||{};st.costOverrides[key][field]=Math.max(0,Number(inp.value)||0);save();bar()};inp.addEventListener('input',apply);inp.addEventListener('change',()=>{apply();renderCost();bar()})});
   document.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();show(+a.dataset.go);scrollTo(0,0)});
 }
 function bar(){
