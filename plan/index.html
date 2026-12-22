@@ -312,8 +312,8 @@ function renderCost(){
       <label class="in">每人预算 ¥<input id="iBud" type="number" step="500" min="0" value="${st.budget}"></label>
     </div>
     <div class="card">
-      <h3>行程里的花费</h3>
-      <p class="cost-edit-note">按日期收纳，点开当天即可修改金额；修改后自动保存。</p>${DAYS.map(D=>{const items=R.map((r,i)=>[r,i]).filter(([r])=>r[0]===D.d&&['交通','门票','餐饮','机票'].includes(r[10]));if(!items.length)return '';const sum=items.reduce((a,[r,i])=>a+rowCny(r,i),0);return `<details class="cost-day" data-cost-day="${D.d}"><summary><span>${D.d} · ${esc(D.t)}</span><span class="cost-day-total">${yuan(sum)}</span></summary>${items.map(([r,i])=>{const v=rowValues(i,r);return `<div class="cost-line"><div class="cost-line-name">${esc(r[4])}<small>${esc(r[10])}</small></div><div class="cost-line-inputs"><label class="money-label">€<input class="money-edit" data-key="r${i}" data-field="eur" type="number" step="0.1" min="0" value="${v.eur}"></label><label class="money-label">¥<input class="money-edit" data-key="r${i}" data-field="cny" type="number" step="1" min="0" value="${v.cny}"></label></div></div>`}).join('')}</details>`}).join('')}<div class="cost-line"><b>行程费用小计</b><b>${yuan(x.cat.交通+x.cat.门票+x.cat.餐饮+x.cat.机票)}</b></div>
+      <h3>行程里的花费（来自每天的安排）</h3>
+      <p class="note">每项可分别修改欧元和人民币金额，修改后会自动保存。</p><table>${R.map((r,i)=>[r,i]).filter(([r])=>['交通','门票','餐饮','机票'].includes(r[10])).map(([r,i])=>{const v=rowValues(i,r);return `<tr><td>${r[0]} · ${esc(r[4])}<br><small>${esc(r[10])}</small></td><td class="n"><input class="money-edit" data-key="r${i}" data-field="eur" type="number" step="0.1" min="0" value="${v.eur}"> € <input class="money-edit" data-key="r${i}" data-field="cny" type="number" step="1" min="0" value="${v.cny}"> ¥</td></tr>`}).join('')}<tr class="sum"><td>小计</td><td class="n">${yuan(x.cat.交通+x.cat.门票+x.cat.餐饮+x.cat.机票)}</td></tr></table>
     </div>
     <div class="card">
       <h3>酒店（每人 = 房价加城市税再除以 2）</h3>
@@ -342,7 +342,7 @@ function renderCost(){
   const rr=document.getElementById('iRate'),bb=document.getElementById('iBud');
   rr.onchange=()=>{const v=+rr.value;if(v>0){st.rate=v;save();renderCost();bar()}};
   bb.onchange=()=>{const v=+bb.value;if(v>=0){st.budget=v;save();renderCost();bar()}};
-  document.querySelectorAll('.money-edit').forEach(inp=>inp.onchange=()=>{const openDays=[...document.querySelectorAll('.cost-day[open]')].map(el=>el.dataset.costDay);const {key,field}=inp.dataset;st.costOverrides[key]=st.costOverrides[key]||{};st.costOverrides[key][field]=Math.max(0,+inp.value||0);save();renderCost();openDays.forEach(d=>{const el=document.querySelector(`.cost-day[data-cost-day="${d}"]`);if(el)el.open=true});bar()});
+  document.querySelectorAll('.money-edit').forEach(inp=>inp.onchange=()=>{const {key,field}=inp.dataset;st.costOverrides[key]=st.costOverrides[key]||{};st.costOverrides[key][field]=Math.max(0,+inp.value||0);save();renderCost();bar()});
   document.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();show(+a.dataset.go);scrollTo(0,0)});
 }
 function bar(){
