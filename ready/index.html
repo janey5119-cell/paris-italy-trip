@@ -1,176 +1,102 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#EDF0F3"><title>出发前准备 · 巴黎 & 意大利 2027</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#EDF0F3"><title>出发准备 · 巴黎 & 意大利 2027</title>
 <style>
-:root{
-  --paper:#EDF0F3;--sheet:#F8F9FA;--ink:#18202B;--muted:#5A6574;--line:#C9D1DA;
-  --pin:#3B4656;--must:#2547A8;--want:#D08A00;--tipbg:#E7ECF6;--ok:#1E7A46;
-  --display:"Noto Serif SC","Songti SC",serif;
-  --body:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
-}
-@media(prefers-color-scheme:dark){:root{--paper:#11151B;--sheet:#181D25;--ink:#E5E9EF;--muted:#9AA4B2;--line:#323B47;--pin:#8C97A8;--must:#7D9BFF;--want:#F0B545;--tipbg:#1F2736;--ok:#6FD39B;color-scheme:dark}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:14px;line-height:1.6}
-a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
-.wrap{max-width:1320px;margin:0 auto;padding:20px 18px 90px}
-header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:16px}
-h1{font-family:var(--display);font-weight:900;font-size:clamp(22px,3.4vw,32px);margin:0;letter-spacing:.02em}
-.meta,.muted,small{color:var(--muted)}.meta{font-size:13px}
-.links{display:flex;gap:6px;flex-wrap:wrap}
-.links a,.action{border:1px solid var(--line);border-radius:5px;padding:5px 11px;text-decoration:none;background:var(--sheet);font-size:12px}
-.links a:hover,.action:hover{background:var(--tipbg)}
-.hero{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:14px;margin:16px 0}
-.panel{background:var(--sheet);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
-.hero .big{font:700 28px var(--mono);letter-spacing:-.04em;margin:2px 0}
-.stats{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--muted)}
-.stats b{color:var(--ink);font-family:var(--mono)}
-.progress{height:7px;background:var(--line);border-radius:1px;overflow:hidden;margin:10px 0}
-.progress span{display:block;height:100%;width:0;background:var(--must);transition:width .2s}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
-.tabs{display:flex;gap:6px;overflow-x:auto;padding:0 0 4px;flex:1;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tab{white-space:nowrap;border:1px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer;font-size:12px}
-.tab[aria-selected=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-#search{min-width:210px;flex:0 1 270px;border:1px solid var(--line);border-radius:5px;background:var(--sheet);padding:7px 10px;font-size:13px}
-.actions{display:flex;gap:6px;flex-wrap:wrap}.action{cursor:pointer}.action.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.section-title{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:22px 0 10px}
-.section-title h2{font:700 21px var(--display);margin:0}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
-.task{border:1px solid var(--line);border-radius:7px;background:var(--sheet);padding:12px 13px}
-.task-top{display:flex;align-items:flex-start;gap:9px}
-.task input[type=checkbox]{accent-color:var(--must);width:16px;height:16px;margin:3px 0 0;flex:none}
-.task-title{font-weight:650;line-height:1.45}
-.task.done .task-title{text-decoration:line-through;color:var(--muted)}
-.pill{font:10px var(--mono);border:1px solid var(--line);border-radius:999px;padding:1px 7px;color:var(--muted);white-space:nowrap;vertical-align:1px}
-.task-desc{font-size:12px;color:var(--muted);margin:5px 0 8px 25px}
-.task-foot{display:flex;gap:8px;align-items:center;margin-left:25px;flex-wrap:wrap}
-.task textarea,.note{width:100%;min-height:32px;resize:vertical;border:1px solid var(--line);border-radius:4px;background:var(--paper);padding:6px 8px;font-size:12px}
-.task textarea{margin:8px 0 0 25px;width:calc(100% - 25px)}
-.people{display:flex;gap:12px;font-size:11px;color:var(--muted)}
-.people label{display:flex;align-items:center;gap:3px}.people input{width:13px!important;height:13px!important}
-.filters{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:8px 0 12px}
-.filters input{accent-color:var(--must)}
-.filters select,.doc select{font-size:12px;padding:5px 7px;border:1px solid var(--line);border-radius:4px;background:var(--sheet)}
-.visa-rule{background:var(--tipbg);border-left:3px solid var(--must);padding:11px 14px;border-radius:0 5px 5px 0;margin:10px 0 14px}
-.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
-.step{border:1px solid var(--line);border-radius:6px;padding:10px 11px;background:var(--sheet)}
-.step b{display:block;font-size:12px}.step span{font-size:11px;color:var(--muted)}
-.group{margin:14px 0}.group h3{font-size:13px;font-weight:700;margin:0 0 8px;color:var(--muted)}
-.docs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.doc{background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:10px 11px}
-.doc-head{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
-.doc-title{font-weight:650;font-size:13px}
-.doc-desc{font-size:11px;color:var(--muted);margin:4px 0 8px 0}
-.doc-controls{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
-.doc textarea{margin:7px 0 0;width:100%;min-height:30px}
-.hidden{display:none!important}
-.footnote{font-size:11px;color:var(--muted);margin-top:20px;border-top:1px solid var(--line);padding-top:12px}
-.sources a{display:inline-block;margin:4px 12px 4px 0;font-size:12px;color:var(--must)}
-.empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:7px}
-.count{font:12px var(--mono);color:var(--muted)}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--must);outline-offset:2px}
-@media(max-width:720px){.hero,.grid,.docs{grid-template-columns:1fr}.timeline{grid-template-columns:repeat(2,1fr)}.wrap{padding:16px 12px 70px}#search{flex:1;min-width:100%}.section-title{align-items:flex-start;flex-direction:column}}
-@media print{.toolbar,.actions,.links{display:none}.wrap{max-width:none}.task,.doc,.step{break-inside:avoid}}
-</style></head>
-<body><main class="wrap">
-<header><div><h1>出发前准备清单</h1><div class="meta">巴黎 · 意大利｜2027.02.06 – 02.18｜2 人同行</div></div><div class="links"><a href="../">← 总入口</a><a href="../plan/">每日行程</a><a href="../hotels/">酒店安排</a></div></header>
-<section class="hero"><div class="panel"><div class="meta">距离出发</div><div class="big" id="countdown">—</div><div class="meta">2027 年 2 月 6 日 · 香港出发</div></div><div class="panel"><div class="stats"><span>全部事项完成率</span><b id="percent">0%</b></div><div class="progress"><span id="progress"></span></div><div class="stats"><span id="doneCount">0 / 0 已完成</span><span id="saved">自动保存已开启</span></div></div></section>
-<div class="toolbar"><div class="tabs" role="tablist" id="tabs"><button class="tab" data-tab="all" aria-selected="true">全部</button><button class="tab" data-tab="visa">签证 / 材料</button><button class="tab" data-tab="transport">机酒与交通</button><button class="tab" data-tab="safety">保险与通信</button><button class="tab" data-tab="packing">行李与证件</button><button class="tab" data-tab="72h">出发前 72 小时</button></div><input id="search" placeholder="搜索事项、备注或材料…"></div>
-<div id="main"></div>
-<div class="section-title"><h2>进度管理</h2><div class="actions"><button class="action" id="export">导出进度 JSON</button><button class="action" id="print">打印清单</button><button class="action" id="reset">重置全部进度</button></div></div>
-<p class="footnote">进度只保存在当前浏览器的 localStorage。建议定期导出 JSON 备份；清除浏览器数据或更换设备前请先导出。清单为通用准备工具，签证材料与受理要求以实际递交地使领馆 / 签证中心最新清单为准。</p>
-</main>
+:root{--paper:#EDF0F3;--sheet:#F8F9FA;--ink:#18202B;--muted:#5A6574;--line:#C9D1DA;--must:#2547A8;--want:#D08A00;--tipbg:#E7ECF6;--display:"Noto Serif SC","Songti SC",serif;--body:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media(prefers-color-scheme:dark){:root{--paper:#11151B;--sheet:#181D25;--ink:#E5E9EF;--muted:#9AA4B2;--line:#323B47;--must:#7D9BFF;--want:#F0B545;--tipbg:#1F2736;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.6 var(--body)}a{color:inherit}button,input{font:inherit;color:inherit}
+.wrap{max-width:1320px;margin:auto;padding:20px 18px 88px}header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:14px}
+h1{font:900 clamp(22px,3.4vw,32px) var(--display);margin:0;letter-spacing:.02em}.meta{font-size:13px;color:var(--muted)}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px;scrollbar-width:none}nav button{flex:none;font:inherit;font-size:13px;border:1px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}nav button[aria-selected=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.topline{display:flex;align-items:center;gap:18px;flex-wrap:wrap;border-block:1px solid var(--line);padding:9px 2px;margin:8px 0 14px;font-size:12px;color:var(--muted)}.topline b{font:600 14px var(--mono);color:var(--ink)}.meter{height:5px;background:var(--line);width:140px;display:inline-block}.meter i{display:block;height:100%;width:0;background:var(--must)}.right{margin-left:auto}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}#search{border:1px solid var(--line);border-radius:4px;background:var(--sheet);padding:6px 9px;min-width:220px;flex:1;font-size:13px}.actions{display:flex;gap:6px;flex-wrap:wrap}.action{border:1px solid var(--line);border-radius:4px;background:var(--sheet);padding:5px 9px;font-size:12px;cursor:pointer}
+h2{font:700 21px var(--display);margin:20px 0 8px}.sub{font-size:12px;color:var(--muted);margin:-3px 0 10px}.info{border-left:3px solid var(--must);background:var(--tipbg);padding:8px 11px;margin:10px 0 14px;font-size:12.5px}.info p{margin:3px 0}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line);margin:12px 0 16px}.step{padding:8px 10px;border-right:1px solid var(--line)}.step:last-child{border:0}.step b{display:block;font:600 11px var(--mono);color:var(--must)}.step span{font-size:12px;color:var(--muted)}
+.list{border-top:1px solid var(--line)}.group-title{font-size:13px;font-weight:700;color:var(--muted);padding:13px 3px 5px;border-bottom:1px solid var(--line)}
+.item{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:2px 10px;padding:9px 4px;border-bottom:1px solid var(--line);align-items:start}.item:hover{background:var(--tipbg)}.item.done{opacity:.58}.item.done .item-title{text-decoration:line-through}
+.ck{width:16px;height:16px;margin:3px 0 0;accent-color:var(--must);cursor:pointer}.item-main{min-width:0}.item-title{font-weight:600;line-height:1.45}.item-desc{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.55}
+.tag{display:inline-block;margin-left:6px;border:1px solid var(--line);border-radius:3px;padding:0 5px;font:10px/1.6 var(--body);color:var(--muted);vertical-align:1px;white-space:nowrap}.tag.must{color:var(--must);border-color:var(--must)}.tag.warn{color:var(--want);border-color:var(--want)}
+.item-side{display:flex;align-items:center;gap:7px;white-space:nowrap;font-size:11px;color:var(--muted);padding-top:1px}.note-btn{border:0;background:transparent;padding:0;color:var(--muted);font-size:11px;cursor:pointer;text-decoration:underline;text-underline-offset:2px}.note-btn:hover{color:var(--must)}
+.note-box{grid-column:2/4;display:none;padding:4px 0 2px}.note-box.open{display:block}.note-box input{width:min(100%,520px);border:1px solid var(--line);border-radius:3px;background:var(--sheet);padding:5px 7px;font-size:12px}.note-box small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+.sources{border-top:1px solid var(--line);margin-top:20px;padding-top:10px;font-size:12px;color:var(--muted)}.sources a{display:inline-block;margin:3px 14px 3px 0;color:var(--must)}footer{font-size:11px;color:var(--muted);margin-top:18px;border-top:1px solid var(--line);padding-top:10px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--must);outline-offset:2px}
+@media(max-width:760px){.wrap{padding:16px 12px 70px}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.step:nth-child(2){border-right:0}.step:nth-child(n+3){border-top:1px solid var(--line)}.item{grid-template-columns:20px minmax(0,1fr);gap:2px 8px}.item-side{grid-column:2;justify-content:flex-start;padding:2px 0 0}.note-box{grid-column:2}.right{margin-left:0}#search{min-width:100%}}
+@media print{nav,.toolbar,.note-btn,.note-box{display:none!important}.wrap{max-width:none;padding:0}.item{break-inside:avoid}.item:hover{background:none}}
+</style></head><body><main class="wrap">
+<header><div><h1>出发准备清单</h1><div class="meta">巴黎 · 意大利｜2027.02.06 – 02.18｜母女 2 人同行</div></div><div class="meta"><a href="../">选点地图</a>　·　<a href="../plan/">每日行程</a>　·　<a href="../hotels/">酒店安排</a></div></header>
+<div class="topline"><span>距离出发 <b id="countdown">—</b></span><span>完成 <b id="pct">0%</b></span><span class="meter"><i id="meter"></i></span><span id="count">0 / 0 项</span><span class="right" id="saved">自动保存</span></div>
+<nav role="tablist"><button data-tab="visa" aria-selected="true">签证材料</button><button data-tab="plan" aria-selected="false">机票 · 酒店 · 行程</button><button data-tab="pack" aria-selected="false">行李 · 出发前</button></nav>
+<div class="toolbar"><input id="search" placeholder="搜索材料、事项或说明…"><div class="actions"><button class="action" id="export">导出进度</button><button class="action" id="print">打印清单</button><button class="action" id="reset">重置</button></div></div><div id="main"></div>
+<footer>清单按你们目前提供的信息编写：两人均常住深圳、普通因私护照、白本；你是 22 岁本科在读且已保研，妈妈是 49 岁在职公务员。签证文件要求以递交当日 VFS / 意大利驻广州总领馆公布的版本为准。勾选与备注保存在当前浏览器，不会上传。</footer></main>
 <script>
 const KEY='paris-italy-ready-v1';
 const tasks=[
-['visa','签证与预约','确认实际递交国家与领区','按法国/意大利实际停留天数及主要旅行目的判断主管领馆；确认申请人合法居住地对应领区。','两人各自','高'],
-['visa','签证与预约','预约签证中心账号与抢号','分别确认两位申请人的预约是否需要独立账号、预约号及预约确认页；核实递交城市。','两人各自','高'],
-['visa','签证与预约','核对官方材料清单与表格版本','按递交国家、签证中心、申请人身份下载最新清单；表格信息与机酒行程保持一致。','两人各自','高'],
-['visa','签证与预约','准备签证申请表并签名','核对姓名拼写、护照号、入境次数、停留天数、住宿地址、费用承担人；按要求签名。','两人各自','高'],
-['visa','签证与预约','预约递交并确认到场要求','确认预约时间、地点、费用、是否可邮寄护照；首次采集指纹通常需本人到场。','两人各自','高'],
-['visa','签证与预约','递交后追踪进度并领取护照','保存回执与追踪号；收到护照后立即核对签证贴纸。','两人各自','高'],
-['transport','机酒与交通','核对国际往返机票信息','核对姓名拼音与护照一致、航段日期、机场代码、行李额度、转机条件与出票状态。','两人共用','高'],
-['transport','机酒与交通','核对全程酒店订单','覆盖每一晚；入住人姓名、日期、地址、人数与签证行程单一致，确认可取消政策。','两人共用','高'],
-['transport','机酒与交通','预订意大利 / 法国城际交通','核对米兰—威尼斯—佛罗伦萨—比萨—罗马等车票日期、车站、乘车人姓名及退改规则。','两人共用','高'],
-['transport','机酒与交通','确认机场往返交通方案','香港机场去程、米兰机场进城、罗马机场、巴黎 CDG 返程及广州回深圳衔接。','两人共用','高'],
-['transport','机酒与交通','国际航班值机与选座提醒','按航司开放时间办理值机；确认托运行李直挂规则、转机是否需重新安检 / 取行李。','两人各自','中'],
-['transport','机酒与交通','预约热门景点门票','最后的晚餐、斗兽场、梵蒂冈、乌菲兹、卢浮宫、凡尔赛、歌剧院、埃菲尔铁塔等。','两人共用','高'],
-['safety','保险与通信','购买申根旅行医疗保险','覆盖申根全境与完整停留期；医疗及送返保额至少 €30,000，核对免赔额、既往症与紧急救援条款。','两人各自','高'],
-['safety','保险与通信','准备欧洲流量 / eSIM','确认手机支持 eSIM、套餐覆盖法国意大利、激活规则、热点共享及有效期。','两人各自','中'],
-['safety','保险与通信','准备支付方式与境外交易','确认信用卡 / 借记卡境外支付、额度、短信验证与盗刷通知；准备备用卡并分开放置。','两人各自','高'],
-['safety','保险与通信','准备少量欧元现金','准备小额纸币与硬币；不要携带过多现金，分开保管。','两人共用','中'],
-['safety','保险与通信','下载离线地图与翻译包','下载巴黎、米兰、威尼斯、佛罗伦萨、比萨、罗马离线地图；保存关键地址。','两人各自','中'],
-['safety','保险与通信','确认紧急联络与保险救援方式','保存保险公司 24 小时电话、发卡行挂失电话、住宿电话及同行人联系方式。','两人各自','高'],
-['packing','行李与证件','护照有效期与空白页检查','检查签证页、护照有效期（通常需超过计划离开申根区至少 3 个月）及签发时间 / 空白页要求。','两人各自','高'],
-['packing','行李与证件','护照、签证与证件拍照备份','拍摄护照资料页、签证、保险单、机票、酒店与车票；加密云端备份并离线留一份。','两人各自','高'],
-['packing','行李与证件','准备转换插头与充电设备','法国 / 意大利常见 C / F / L 插座；确认充电器宽电压，带多口充电器。','两人共用','中'],
-['packing','行李与证件','检查充电宝与电池携带规定','充电宝随身携带，不托运；核对 Wh 标识与航司限额，避免携带破损电池。','两人各自','高'],
-['packing','行李与证件','准备冬季衣物与防雨装备','2 月偏冷且可能下雨：分层穿搭、防风外套、围巾、保暖袜、防水舒适步行鞋、折叠伞。','两人各自','中'],
-['packing','行李与证件','准备常用药与处方证明','携带个人常用药原包装；处方药备英文处方 / 医生证明，确认目的地携药规定。','两人各自','中'],
-['packing','行李与证件','准备行李锁与防盗收纳','护照与现金分开放；准备贴身腰包 / 防盗包；车站、地铁、景点注意扒手。','两人各自','中'],
-['packing','行李与证件','保存酒店确认信与电子票离线版','将二维码、订单号、地址、入住规则下载到手机离线文件夹。','两人各自','高'],
-['72h','出发前 72 小时','再次核对航班状态与机场航站楼','确认起飞时间、航站楼、值机柜台、行李额及转机安排；开启航班通知。','两人共用','高'],
-['72h','出发前 72 小时','确认天气、铁路与交通罢工信息','查看法国 / 意大利天气预报、铁路运营商通知、机场交通及可能的罢工 / 维护公告。','两人共用','高'],
-['72h','出发前 72 小时','确认手机漫游、eSIM 与支付可用','检查 eSIM 安装、漫游开关、银行卡额度、境外短信接收。','两人各自','高'],
-['72h','出发前 72 小时','核对返程退税材料与商品摆放','退税单、护照原件、购物商品集中放置；退税商品不要放进托运行李深处。','两人共用','高'],
-['72h','出发前 72 小时','确认香港机场出发交通与缓冲','确认深圳至香港机场交通、跨境通关时间及备选路线。','两人共用','高'],
-['72h','出发前 72 小时','称重并确认行李符合航司规定','手提 / 托运行李尺寸、重量、液体规则；贵重物品与证件放随身包。','两人各自','高'],
-['72h','出发前 72 小时','下载登机牌并完成线上值机','若开放值机则完成；截屏保存登机牌，确认是否仍需柜台证件核验。','两人各自','高'],
-['72h','出发前 72 小时','检查家中事项与重要物品','关水电燃气、垃圾、门窗；钥匙、钱包、手机、护照逐项确认。','两人共用','中']
+['plan','深圳 → 香港机场','2/6 出发日先确认跨境交通票、出发地点和备用路线；预留通关与交通延误缓冲，不要按地图最短时间卡点。','两人共用','必办'],
+['plan','香港 HKG → 上海 PVG → 米兰 MXP','核对 MU506（2/6 19:10）与 MU243（2/7 01:20）两段航班、航站楼和行李直挂标识；转机时以航空公司柜台确认行李条最终目的地。','两人共用','必办'],
+['plan','返程：巴黎 CDG → 广州 CAN','2/17 10:40 起飞，提前确认南航 CZ348 值机柜台、航站楼和托运行李规则；2/18 05:25 抵达广州，另留广州回深圳交通缓冲。','两人共用','必办'],
+['plan','核对全程酒店订单','逐晚对照行程：城市、入住/退房日期、两位入住人姓名、人数、地址和订单状态；签证材料中的酒店日期必须覆盖每一晚，不可漏夜。','两人共用','必办'],
+['plan','整理意大利与法国城际交通','按每日行程逐段核对日期、出发站、到达站、乘车人姓名和车次；特别区分 Venezia Mestre / Santa Lucia、巴黎机场与市区车站。','两人共用','必办'],
+['plan','景点门票与预约','优先处理《最后的晚餐》、斗兽场/梵蒂冈、乌菲兹、卢浮宫、凡尔赛等限流项目；保存二维码离线版，并核对预约日期与行程日一致。','两人共用','优先'],
+['plan','签证行程单与订单交叉检查','打印按日期排列的行程单，列明城市、交通和住宿；与机票、酒店订单逐项核对。当前意大利停留天数多于法国，按意大利旅游签证准备。','两人共用','必办'],
+['plan','检查旅行费用与付款凭证','整理机票、酒店、火车、门票订单和付款记录；如一人承担另一人的费用，申请表、资助说明、流水和关系证明须互相吻合。','两人共用','必办'],
+['plan','申根旅行医疗保险','两人各自购买保单，覆盖全部申根国家及 2/7 入境至 2/17 离境全程；医疗、住院和遣返责任保额至少 €30,000。','每人各自','必办'],
+['plan','手机网络与离线资料','确认两部手机支持所购 eSIM/漫游；下载巴黎、米兰、威尼斯、佛罗伦萨、比萨、罗马离线地图，保存酒店地址、保险救援电话和订单 PDF。','每人各自','建议'],
+['plan','银行卡与欧元现金','准备至少两种可境外使用的支付方式；向银行确认境外交易、额度和短信验证，现金分开放，不把所有卡和护照放在同一包里。','每人各自','建议'],
+['pack','深圳出发证件包','护照原件、签证页、身份证、机票、保险、酒店和交通订单；护照与银行卡随身保管，不放托运行李。','每人各自','必办'],
+['pack','冬季分层衣物','2 月意大利北部（米兰、威尼斯）通常更湿冷，巴黎也有风雨；准备保暖内层、毛衣/抓绒、防风防水外套、围巾、帽子和手套。','每人各自','必备'],
+['pack','防滑耐走鞋与备用袜','行程步行量大，带已穿合脚的防滑鞋；威尼斯石板路、桥阶和雨后地面湿滑，避免新鞋和薄底鞋；另备厚袜与创可贴。','每人各自','必备'],
+['pack','雨具与衣物收纳','每人带轻便折叠伞或防水帽、可收纳雨衣；用防水袋装证件复印件、充电线和备用袜，衣物分层收纳方便室内脱穿。','每人各自','建议'],
+['pack','常用药与处方药','只带个人确实需要的药品，保留原包装；处方药带处方或医生证明，放随身包并提前核对目的地携药限制。','每人各自','建议'],
+['pack','充电器、转换插头与充电宝','法国/意大利常见 C/F/L 型插座，带兼容插头；充电宝放随身行李，不托运，核对容量标识及承运航司规定。','每人各自','必办'],
+['pack','防盗与随身收纳','护照、手机和钱包分开放；在人多的车站、地铁、景点将背包转到身前，避免把手机放外套口袋或把包挂在椅背。','每人各自','建议'],
+['pack','出发前 72 小时检查','查看航班状态、天气、铁路/地铁罢工或维修通知；确认值机开放时间、行李重量、eSIM、银行卡和深圳至香港交通。','两人共用','必办'],
+['pack','退税材料与商品整理','购物时确认商店可办理退税并当场核对护照信息；退税单、护照和商品放在易取位置。离境时如商品需海关查验，先完成核验再托运。','两人共用','必办'],
+['pack','出发前一晚与离家检查','称重行李，检查液体与电池规定；关水电燃气、门窗，确认钥匙、钱包、手机、护照、充电器全部带齐。','两人共用','必办']
 ];
 const docs=[
-['基础材料','护照原件','有效期、签发日期、空白页按受理国最新要求；旧护照及旧申根签证（如有）一并核对。','每人'],
-['基础材料','护照资料页复印件','按要求复印资料页、签证页及出入境记录页；是否需整本复印以清单为准。','每人'],
-['基础材料','申根签证申请表与预约确认','表格完整签名，预约确认页打印；姓名与护照拼音一致。','每人'],
-['基础材料','白底证件照','尺寸、近期拍摄时间、背景及面部要求按递交国最新规格。','每人'],
-['基础材料','身份证与户口本材料','原件 / 复印件及翻译要求按领区清单准备；集体户口另核对要求。','每人'],
-['基础材料','往返机票预订单 / 行程证明','覆盖 2/6 出发及 2/17 离开申根区（2/18抵达广州）；避免姓名和日期不一致。','共用'],
-['基础材料','全程酒店预订单','覆盖每晚住宿，包含法国与意大利所有住宿；入住人和日期与行程单一致。','共用'],
-['基础材料','申根旅行医疗保险保单','全申根区域有效、覆盖整个停留期，医疗及送返保额至少 €30,000；核对两人均列名。','每人'],
-['资金与资产','近 3–6 个月银行流水','按领区要求提供银行盖章 / 可验证流水；工资及稳定入账清晰，避免临期大额存入无解释。','每人'],
-['资金与资产','资金来源或收入补充说明','工资、奖金、经营收入、资助关系等必要时附解释与佐证；余额应能合理覆盖行程。','每人'],
-['资金与资产','房产 / 车产 / 理财证明（可选）','作为回国约束力或资产补充，不应替代主要资金流水。','每人'],
-['身份与在职 / 学籍','在职证明','注明职位、入职时间、薪资、准假时间及单位联系方式；按要求盖章。','在职申请人'],
-['身份与在职 / 学籍','营业执照副本复印件','适用于企业负责人 / 自雇等身份，是否需盖章及翻译按清单。','适用时'],
-['身份与在职 / 学籍','准假信 / 休假批准','覆盖整个旅行日期，注明费用承担方式（如适用）。','在职申请人'],
-['身份与在职 / 学籍','学生证 / 在读证明','在读证明、学生证及学校准假材料按身份要求准备。','学生申请人'],
-['身份与在职 / 学籍','保研录取 / 拟录取证明（补充）','可补充研究生拟录取或推免接收证明，说明目前仍为本科在读、预计毕业时间及后续学业安排；不能替代在读证明。','学生申请人'],
-['身份与在职 / 学籍','学校准假 / 离校说明（如适用）','如旅行期间涉及上课、实习、毕业安排或学校管理要求，准备学校批准的请假或情况说明。','学生申请人'],
-['身份与在职 / 学籍','公务员在职与准假证明','由单位按实际情况出具，写明职务 / 工作状态、入职时间、收入（如可提供）、准假日期及单位联系方式并盖章；无需因普通因私护照走公务出访渠道。','在职申请人'],
-['身份与在职 / 学籍','工资流水 / 工资收入佐证','妈妈本人近 3–6 个月银行流水，标明工资入账；可按实际情况补充工资单或收入证明。','在职申请人'],
-['身份与在职 / 学籍','退休证 / 退休收入证明','退休申请人按清单提供退休证、养老金流水等。','退休申请人'],
-['行程与附加','每日行程单','与机票、酒店、城际交通相互吻合；可打开主行程页复核。','共用'],
-['行程与附加','跨城交通预订单','意大利城际火车、法国机场交通等；如递交时尚未购票，按领馆接受的证明方式准备。','共用'],
-['行程与附加','同行关系 / 费用承担说明','如一人承担另一人费用，准备资助说明、资助人流水及关系证明；按要求翻译。','适用时'],
-['行程与附加','未成年人补充材料','如有未成年人同行，核对出生证明、父母同意书及监护人材料。','适用时'],
-['行程与附加','解释信 / 补充说明','用于解释行程、资金波动、无固定工作、旧护照缺失等特殊情况；内容真实且有证据支持。','适用时']
+['基础身份材料','护照原件 + 复印件','每人带护照原件。广州领区旅游清单要求资料页和签名页各复印 2 份；旧护照及既往签证页（如有）带复印件。护照须在离开申根区后至少还有 3 个月有效期、签发未满 10 年，并有至少 2 页空白签证页。','每人各自','必办'],
+['基础身份材料','申根签证申请表（A3）','每人 1 份原件。VFS 广州页面要求按 A3 纸正确顺序打印；按要求用英文或意大利文填写，中国申请人签名用汉字且与护照签名一致。不要自行缩印成 A4。','每人各自','必办'],
+['基础身份材料','白底证件照','每人 1 张，彩色白底，35 × 40 mm，近 6 个月拍摄；避免明显修图、滤镜或有色隐形眼镜照片。','每人各自','必办'],
+['基础身份材料','身份证复印件','每人 1 份，正反面复印在同一张纸上；递交当天携带身份证原件以备核验。','每人各自','必办'],
+['基础身份材料','户口本整本复印件','每人提供本人户口本所有页复印件；广州领区清单注明中国公民户口本无需翻译。若母女不在同一本户口本，另准备出生证明等关系材料。','每人各自','必办'],
+['基础身份材料','母女关系证明','准备能直接显示母女关系的出生医学证明或户口本关系页复印件。若妈妈承担你的旅行费用，广州领区清单对成年学生资助情形列有亲属关系公证及外事办认证要求，建议按实际资助方式向 VFS 确认是否需要办理。','母女共用','重点'],
+['基础身份材料','往返机票预订单','每人各 1 份打印件，显示申请人姓名、出发地和目的地。对应 2/6 香港出发、2/17 巴黎离开申根区；尚未出签前不建议为签证购买不可退改机票。','每人各自','必办'],
+['基础身份材料','全程住宿订单','打印覆盖申根全程的酒店订单，建议每个订单 1 份；两位申请人姓名尽量都列在入住人栏。逐晚核对 2/7 至 2/17 住宿，不可漏夜。','两人共用','必办'],
+['基础身份材料','每日行程单及城际交通','每人各 1 份行程单，列明日期、城市、景点和交通；附已预订的火车/交通订单。你们的行程以意大利为主要停留国，按意大利旅游签证准备。','每人各自','必办'],
+['资金证明','近 3 个月个人活期银行流水','每人各自准备本人名下近 3 个月银行流水；广州领区清单写明近 3 个月，不要用定期存款证明代替活期流水。建议打印银行正式版并保留完整交易记录，收入与日常支出要能看清。','每人各自','必办'],
+['资金证明','妈妈工资收入与资金来源','妈妈准备工资卡流水，确保工资入账容易识别；可补工资单或收入证明。避免递交前突然大额转入却无法解释，账户余额要与旅行天数和承担费用相匹配。','妈妈','必办'],
+['资金证明','你的学生资金说明','你已成年且在读。若自己承担费用，提交本人流水并解释资金来源；若妈妈资助，准备妈妈近 3 个月流水、在职/收入证明、资助说明及母女关系证明，并按 VFS 清单核对成年学生的公证认证要求。','你','重点'],
+['工作与学籍','你的在读证明','向学校开具中文在读证明原件，建议同时准备英文版；注明姓名、院系、全日制本科在读、预计毕业时间及学校联系方式。另带学生证原件和复印件各 1 份。','你','必办'],
+['工作与学籍','保研/推免拟录取证明','补充研究生拟录取、推免接收或学校系统录取结果打印件 1 份；说明毕业后的后续学业安排和回国约束力。它是辅助材料，不能替代本科在读证明。','你','建议'],
+['工作与学籍','学校准假或假期说明','若旅行日期涉及课程、实习或学校安排，准备学校批准的请假/假期说明；如恰逢寒假，可由学校证明假期时间。文件写清 2027/2/6–2/18 行程日期。','你','视情况'],
+['工作与学籍','妈妈公务员在职证明','由单位正式抬头纸出具，写明姓名、职务、入职年限、收入（可提供时）、单位地址电话、签字人姓名职务、准假日期及返岗后保留职位；盖单位公章。广州领区清单要求中文在职信附英文或意大利文翻译，建议直接出中英双语版。','妈妈','必办'],
+['工作与学籍','妈妈准假证明 / 休假批准','确认准假覆盖 2/6–2/18，并与申请表行程一致。可与在职证明合并出具，但必须明确获准休假和返岗安排。','妈妈','必办'],
+['工作与学籍','公务员单位营业执照','政府机关/政府资助机构通常没有营业执照；广州领区清单注明此类单位无需提供公司营业执照，不要为了凑材料找无关证件。','妈妈','免提供'],
+['保险与补充','申根旅行医疗保险原件 + 复印件','每人各 1 份原件及 1 份复印件；覆盖整个申根区域及完整停留期，含医疗、住院和遣返，保额至少 €30,000。核对姓名拼写、起止日期和保险责任。','每人各自','必办'],
+['保险与补充','费用承担/资助说明','若妈妈支付两人全部或部分费用，写明承担哪些费用、母女关系及同行日期；与两份申请表中的费用承担人、流水和在职证明一致。若各自承担，不必虚构资助关系。','按实际情况','重点'],
+['保险与补充','材料翻译与打印顺序','在职证明需英文或意大利文；户口本明确无需翻译。其他中文证明建议准备英文/意大利文译文，具体按最新 checklist。每人独立装一套，原件与复印件分开，按官方清单顺序排列。','两人各自','必办'],
+['保险与补充','预约确认与签证中心回执','每人保存预约确认页 1 份、申请材料清单 1 份；深圳中心须预约递交，VFS 2026/12/2 通知该领区深圳中心 walk-in 暂停。提前核实预约时间和材料版本。','每人各自','必办']
 ];
-const state=load();
-function load(){try{return JSON.parse(localStorage.getItem(KEY))||{tasks:{},docs:{},notes:{},identity:'在职'}}catch(e){return{tasks:{},docs:{},notes:{},identity:'在职'}}}
-function save(){localStorage.setItem(KEY,JSON.stringify(state));document.getElementById('saved').textContent='已保存 · '+new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'});updateProgress()}
-function taskState(i){return state.tasks[i]||(state.tasks[i]={done:false,p1:false,p2:false,note:''})}
-function docState(i){return state.docs[i]||(state.docs[i]={status:'需准备',note:''})}
-function updateProgress(){const n=tasks.length,done=tasks.filter((t,i)=>{const s=taskState(i);return t[4]==='两人各自'?(s.p1&&s.p2):s.done}).length;const d=docs.filter((x,i)=>docState(i).status==='已装订'||docState(i).status==='免除').length;const total=n+docs.length,all=done+d;const pct=Math.round(all/total*100);document.getElementById('percent').textContent=pct+'%';document.getElementById('progress').style.width=pct+'%';document.getElementById('doneCount').textContent=all+' / '+total+' 已完成';}
-function countdown(){let diff=new Date('2027-02-06T00:00:00+08:00')-Date.now();let days=Math.ceil(diff/86400000);document.getElementById('countdown').textContent=days>0?days+' 天':days===0?'今天出发': '旅程进行中'}
+const state=loadState();
+function loadState(){try{return JSON.parse(localStorage.getItem(KEY))||{tasks:{},docs:{},notes:{}}}catch(e){return{tasks:{},docs:{},notes:{}}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));let el=document.getElementById('saved');if(el)el.textContent='已保存 '+new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'});updateProgress()}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function render(){const tab=document.querySelector('.tab[aria-selected=true]').dataset.tab,q=document.getElementById('search').value.trim().toLowerCase();let out='';
-const match=(t)=> (tab==='all'||t[0]===tab)&&(!q||t.join(' ').toLowerCase().includes(q)||((state.tasks[tasks.indexOf(t)]||{}).note||'').toLowerCase().includes(q));
-if(tab==='all'||tab==='visa'){out+='<section><div class="section-title"><h2>申根签证攻略</h2><span class="pill">本次行程重点</span></div><div class="visa-rule"><b>递交国家怎么判断</b><br>本次行程涉及法国与意大利。通常向停留天数最多的国家递交；若多国停留天数相同，则向首次入境的申根国家递交。若旅行主要目的明显集中于某国，也需按主目的地规则判断。请按最终机票、酒店与逐日行程核对，不能仅凭首入境国家决定。你们两人均常住深圳，计划在深圳递交；深圳属于意大利驻广州总领馆领区，但仍须按最新官方清单核实居住证明要求。<br><small>按当前行程粗算：意大利停留天数多于法国，目前更可能向意大利申请。两人均常住深圳，深圳属于意大利驻广州总领馆领区，可在深圳签证中心递交。请按最终逐日行程复核停留天数，并确认居住证明符合最新清单。</small></div><div class="timeline"><div class="step"><b>01 · 预约与抢号</b><span>确认主管领馆、领区、签证中心与预约规则，分别预约两位申请人。</span></div><div class="step"><b>02 · 材料准备</b><span>按身份准备表格、流水、在职 / 学籍证明、保险、行程和住宿。</span></div><div class="step"><b>03 · 递交与指纹</b><span>按预约到场；首次采集指纹通常本人到场。59 个月内已有可复用指纹时，是否豁免以中心通知为准。</span></div><div class="step"><b>04 · 出签核对</b><span>核对姓名、签证有效期、入境次数、允许停留天数及领土范围。</span></div></div><div class="visa-rule"><b>时间缓冲：</b>常规审理通常约 15 个自然日，个案可能延长至 45 日；预约排期、补材料和护照返还另需时间。短期签证一般最早可在出行前 6 个月递交，切勿把“最迟 15 天”当作安全计划。<br><b>常见坑：</b>行程单与酒店订单逐晚一致；流水要看稳定性而非只看余额；在职证明、流水按领区要求保持新鲜；护照有效期与空白页符合要求；保险日期完整覆盖申根停留且两人分别有保单证明。</div><div class="sources"><a href="https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en" target="_blank" rel="noopener">欧盟：申根签证递交规则 ↗</a><a href="https://www.france-visas.gouv.fr/en/" target="_blank" rel="noopener">France-Visas 官方入口 ↗</a></div></section>';}
-if(tab==='all'||tab==='visa'){out+='<section><div class="section-title"><h2>签证材料核对表</h2><span class="count">状态：需准备 / 已打印 / 已装订 / 免除</span></div><div class="filters"><label><input type="checkbox" id="onlyPending"> 仅看未完成（未装订 / 未免除）</label><label>申请人身份 <select id="identity"><option>在职</option><option>学生</option><option>退休</option><option>自由职业 / 自雇</option><option>其他</option></select></label><a href="../plan/">打开每日行程单 ↗</a></div><div id="docList"></div></section>'}
-if(tab==='all'||tab!=='visa'){out+='<section><div class="section-title"><h2>出发前事项</h2><span class="count">勾选完成并记录备注</span></div><div class="grid" id="taskList"></div></section>'}
-document.getElementById('main').innerHTML=out;
-if(document.getElementById('identity')){document.getElementById('identity').value=state.identity;document.getElementById('identity').onchange=e=>{state.identity=e.target.value;save();render()};document.getElementById('onlyPending').onchange=renderDocs;renderDocs()}
-if(document.getElementById('taskList')){let list=tasks.map((t,i)=>({t,i})).filter(x=>match(x.t));document.getElementById('taskList').innerHTML=list.length?list.map(({t,i})=>{let s=taskState(i),individual=t[4]==='两人各自',done=individual?s.p1&&s.p2:s.done;return '<article class="task '+(done?'done':'')+'"><div class="task-top"><input type="checkbox" data-task="'+i+'" '+(!individual&&s.done?'checked':'')+' '+(individual?'disabled':'')+'><div style="min-width:0;flex:1"><div class="task-title">'+esc(t[2])+' <span class="pill">'+esc(t[5])+'</span></div></div></div><div class="task-desc">'+esc(t[3])+'</div><div class="task-foot"><span class="pill">'+esc(t[4])+'</span>'+(individual?'<div class="people"><label><input type="checkbox" data-person="p1" data-task="'+i+'" '+(s.p1?'checked':'')+'> 申请人 1</label><label><input type="checkbox" data-person="p2" data-task="'+i+'" '+(s.p2?'checked':'')+'> 申请人 2</label></div>':'')+'</div><textarea data-note-task="'+i+'" placeholder="备注：预约号、办理人、截止日期…">'+esc(s.note)+'</textarea></article>'}).join(''):'<div class="empty">没有匹配的事项</div>';
-document.querySelectorAll('[data-task]:not([data-person])').forEach(el=>el.onchange=()=>{taskState(+el.dataset.task).done=el.checked;save();render()});document.querySelectorAll('[data-person]').forEach(el=>el.onchange=()=>{taskState(+el.dataset.task)[el.dataset.person]=el.checked;save();render()});document.querySelectorAll('[data-note-task]').forEach(el=>el.oninput=()=>{taskState(+el.dataset.noteTask).note=el.value;save()})}
-}
-function renderDocs(){let pending=document.getElementById('onlyPending')?.checked;let q=document.getElementById('search').value.toLowerCase();let identity=state.identity;let groups={};docs.forEach((d,i)=>{let s=docState(i);if((d[3]==='在职申请人'&&identity!=='在职')||(d[3]==='学生申请人'&&identity!=='学生')||(d[3]==='退休申请人'&&identity!=='退休'))return;if(pending&&(s.status==='已装订'||s.status==='免除'))return;if(q&&!d.join(' ').toLowerCase().includes(q)&&!(s.note||'').toLowerCase().includes(q))return;(groups[d[0]]??=[]).push({d,i,s})});document.getElementById('docList').innerHTML=Object.keys(groups).length?Object.entries(groups).map(([name,items])=>'<div class="group"><h3>'+esc(name)+' <span class="count">'+items.length+' 项</span></h3><div class="docs">'+items.map(({d,i,s})=>'<div class="doc"><div class="doc-head"><span class="doc-title">'+esc(d[1])+'</span><span class="pill">'+esc(d[3])+'</span></div><div class="doc-desc">'+esc(d[2])+'</div><div class="doc-controls"><select data-doc="'+i+'">'+['需准备','已打印','已装订','免除'].map(x=>'<option '+(s.status===x?'selected':'')+'>'+x+'</option>').join('')+'</select><span class="count">'+(s.status==='已装订'||s.status==='免除'?'✓ 已完成':'待核对')+'</span></div><textarea data-doc-note="'+i+'" placeholder="备注：份数、翻译、公证、办理人…">'+esc(s.note)+'</textarea></div>').join('')+'</div></div>').join(''):'<div class="empty">没有待核对材料</div>';document.querySelectorAll('[data-doc]').forEach(el=>el.onchange=()=>{docState(+el.dataset.doc).status=el.value;save();renderDocs()});document.querySelectorAll('[data-doc-note]').forEach(el=>el.oninput=()=>{docState(+el.dataset.doc).note=el.value;save()});updateProgress()}
-document.getElementById('tabs').onclick=e=>{let b=e.target.closest('[data-tab]');if(!b)return;document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===b?'true':'false'));render()};
+function entry(kind,i){let obj=kind==='task'?state.tasks:state.docs;return obj[i]||(obj[i]={done:false,note:''})}
+function updateProgress(){let all=tasks.length+docs.length,done=0;tasks.forEach((_,i)=>done+=entry('task',i).done?1:0);docs.forEach((_,i)=>done+=entry('doc',i).done?1:0);let pct=Math.round(done/all*100);document.getElementById('pct').textContent=pct+'%';document.getElementById('meter').style.width=pct+'%';document.getElementById('count').textContent=done+' / '+all+' 项'}
+function countdown(){let d=Math.ceil((new Date('2027-02-06T00:00:00+08:00')-Date.now())/86400000);document.getElementById('countdown').textContent=d>0?d+' 天':d===0?'今天出发':'旅程进行中'}
+function itemHTML(kind,i,title,desc,tag){let s=entry(kind,i);return '<div class="item '+(s.done?'done':'')+'"><input class="ck" type="checkbox" data-check="'+kind+'" data-id="'+i+'" '+(s.done?'checked':'')+' aria-label="完成：'+esc(title)+'"><div class="item-main"><div class="item-title">'+esc(title)+'<span class="tag '+(tag==='必办'||tag==='必备'?'must':tag==='重点'?'warn':'')+'">'+esc(tag)+'</span></div><div class="item-desc">'+esc(desc)+'</div></div><div class="item-side"><button class="note-btn" data-note="'+kind+'" data-id="'+i+'">'+(s.note?'备注 ·':'＋备注')+'</button></div><div class="note-box" id="note-'+kind+'-'+i+'"><input data-note-input="'+kind+'" data-id="'+i+'" value="'+esc(s.note)+'" placeholder="只记录预约号、办理人等个人信息"><small>个人备注仅保存在当前浏览器</small></div></div>'}
+function activeTab(){return document.querySelector('nav button[aria-selected=true]').dataset.tab}
+function render(){let tab=activeTab(),q=document.getElementById('search').value.trim().toLowerCase(),out='';
+if(tab==='visa'){
+out+='<h2>你们的签证申请</h2><div class="sub">按 2027/2/6–2/18 行程和深圳常住地整理｜意大利旅游签证 C 类｜两人普通因私护照、白本</div>';
+out+='<div class="info"><b>递交方向：</b>当前行程意大利停留天数多于法国，按意大利旅游签证准备。你和妈妈均常住深圳，属于意大利驻广州总领馆领区，可在深圳意大利签证中心递交。中心地址：福田区滨河大道 9285 号 C Future City 东塔 23 楼 2301 室。VFS 2026/12/2 通知该领区深圳中心 walk-in 暂停，按预约递交。<p><b>时间提醒：</b>距离 2/6 出发时间已不宽裕，尽快确认预约并递交；审理时间不包含预约排期和补材料时间，不能把 15 天当作稳妥缓冲。</p></div>';
+out+='<div class="steps"><div class="step"><b>01 · 先预约</b><span>两位申请人分别准备申请资料，预约确认信息各自保存。</span></div><div class="step"><b>02 · 分别装袋</b><span>每人一套独立材料，母女共用订单另各打印一份。</span></div><div class="step"><b>03 · 本人递交</b><span>按预约要求到深圳中心；白本首次申请按要求采集指纹。</span></div><div class="step"><b>04 · 收护照核签</b><span>检查姓名、有效期、入境次数和停留天数。</span></div></div><h2>材料清单</h2><div class="sub">勾选表示已备齐并核对；说明已写明数量、翻译和易错点。</div><div class="list">';
+let groups={};docs.forEach((d,i)=>{(groups[d[0]]??=[]).push({d,i})});Object.entries(groups).forEach(([g,arr])=>{out+='<div class="group-title">'+esc(g)+'</div>';arr.forEach(({d,i})=>{if(!q||d.join(' ').toLowerCase().includes(q)||((state.docs[i]||{}).note||'').toLowerCase().includes(q))out+=itemHTML('doc',i,d[1],d[2],d[4])})});out+='</div><div class="sources"><a href="https://visa.vfsglobal.com/one-pager/italy/china/guangzhou/chinese/pdf/Checklist-Tourism.pdf" target="_blank" rel="noopener">VFS 广州领区个人旅游签证材料清单 ↗</a><a href="https://visa.vfsglobal.com/chn/en/ita/" target="_blank" rel="noopener">意大利签证中心预约入口 ↗</a><a href="https://conscanton.esteri.it/en/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/dove-chiedere-un-visto/" target="_blank" rel="noopener">意大利驻广州总领馆领区与深圳中心信息 ↗</a></div>';
+}else{let subset=tasks.map((t,i)=>({t,i})).filter(({t})=>t[0]===tab&&(!q||t.join(' ').toLowerCase().includes(q)||((state.tasks[tasks.indexOf(t)]||{}).note||'').toLowerCase().includes(q)));out+='<h2>'+(tab==='plan'?'机票、住宿与行程':'行李与出发前')+'</h2><div class="sub">'+(tab==='plan'?'按已知航班和巴黎—意大利路线整理，逐项对照订单。':'2 月欧洲冬季按湿冷、风雨和长时间步行准备。')+'</div><div class="list">';subset.forEach(({t,i})=>out+=itemHTML('task',i,t[1],t[2],t[4]));out+='</div>'}
+document.getElementById('main').innerHTML=out;bindRows();updateProgress()}
+function bindRows(){document.querySelectorAll('[data-check]').forEach(el=>el.onchange=()=>{entry(el.dataset.check,+el.dataset.id).done=el.checked;save();render()});document.querySelectorAll('[data-note]').forEach(el=>el.onclick=()=>{let box=document.getElementById('note-'+el.dataset.note+'-'+el.dataset.id);box.classList.toggle('open');if(box.classList.contains('open'))box.querySelector('input').focus()});document.querySelectorAll('[data-note-input]').forEach(el=>el.oninput=()=>{entry(el.dataset.noteInput,+el.dataset.id).note=el.value;save();let b=document.querySelector('[data-note="'+el.dataset.noteInput+'"][data-id="'+el.dataset.id+'"]');if(b)b.textContent=el.value?'备注 ·':'＋备注'})}
+document.querySelector('nav').onclick=e=>{let b=e.target.closest('[data-tab]');if(!b)return;document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b?'true':'false'));render()};
 document.getElementById('search').oninput=render;
-document.getElementById('export').onclick=()=>{const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),trip:'Paris-Italy 2027-02-06 to 2027-02-18',state},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='paris-italy-ready-progress.json';a.click();URL.revokeObjectURL(a.href)};
-document.getElementById('reset').onclick=()=>{if(confirm('确定清空本设备保存的全部勾选、材料状态和备注？此操作无法撤销。')){localStorage.removeItem(KEY);location.reload()}};
-document.getElementById('print').onclick=()=>window.print();
+document.getElementById('export').onclick=()=>{let blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),trip:'Paris-Italy 2027-02-06 to 2027-02-18',state},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='paris-italy-ready-progress.json';a.click();URL.revokeObjectURL(a.href)};
+document.getElementById('print').onclick=()=>window.print();document.getElementById('reset').onclick=()=>{if(confirm('确定清空本设备保存的勾选和个人备注？')){localStorage.removeItem(KEY);location.reload()}};
 countdown();updateProgress();render();setInterval(countdown,60000);
 </script></body></html>
